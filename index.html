@@ -111,6 +111,7 @@
             display: flex;
             align-items: center;
             gap: 8px;
+            cursor: pointer;
         }
 
         /* फहराइरहेको नेपाली झन्डा */
@@ -132,7 +133,7 @@
         nav ul {
             display: flex;
             list-style: none;
-            gap: 10px;
+            gap: 8px;
             flex-wrap: wrap;
         }
 
@@ -140,8 +141,8 @@
             color: var(--text-dark);
             text-decoration: none;
             font-weight: 600;
-            font-size: 0.9rem;
-            padding: 7px 14px;
+            font-size: 0.88rem;
+            padding: 7px 13px;
             border-radius: 20px;
             transition: 0.3s;
             display: inline-block;
@@ -282,7 +283,7 @@
         }
 
         /* Grid & Cards */
-        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 30px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 30px; }
         .card {
             background: var(--white);
             border-radius: 25px;
@@ -628,7 +629,7 @@
     <!-- नेभिगेसन बार (छुट्टाछुट्टै मेनु खुल्ने सुविधासहित) -->
     <nav id="navbar">
         <div class="brand-wrap">
-            <a onclick="openTab('all')" class="logo">
+            <a onclick="openTab('home')" class="logo">
                 <i class="fas fa-mountain"></i> SANTOSH KAFLE
             </a>
             <!-- फहराइरहेको नेपाली झन्डा (SVG) -->
@@ -649,13 +650,14 @@
         </button>
 
         <ul id="navList">
-            <li><a onclick="openTab('all')" id="tab-all" class="active-tab">सबै (All)</a></li>
-            <li><a onclick="openTab('home')" id="tab-home">Home</a></li>
+            <li><a onclick="openTab('home')" id="tab-home" class="active-tab">Home</a></li>
             <li><a onclick="openTab('about')" id="tab-about">About</a></li>
             <li><a onclick="openTab('homestay')" id="tab-homestay">Homestay</a></li>
             <li><a onclick="openTab('projects')" id="tab-projects">Projects</a></li>
+            <li><a onclick="openTab('articles')" id="tab-articles">Articles (लेखहरू)</a></li>
             <li><a onclick="openTab('support')" id="tab-support">Support</a></li>
             <li><a onclick="openTab('contact')" id="tab-contact">Contact &amp; Message</a></li>
+            <li><a onclick="openTab('all')" id="tab-all">सबै (All)</a></li>
         </ul>
     </nav>
 
@@ -668,6 +670,7 @@
             <div style="display: flex; gap: 15px; flex-wrap: wrap;">
                 <button onclick="openTab('contact')" class="btn">Contact Me</button>
                 <button onclick="openTab('projects')" class="btn" style="background: var(--white); color: var(--primary); border: 2px solid var(--primary);">View My Work</button>
+                <button onclick="openTab('articles')" class="btn" style="background: var(--crimson);">लेखहरू पढ्नुहोस्</button>
             </div>
         </div>
         <div class="hero-img" data-aos="fade-left">
@@ -676,7 +679,7 @@
     </section>
 
     <!-- 2. ABOUT SECTION (टाइप हुँदै जाने इफेक्टसहित) -->
-    <section id="about" class="tab-section">
+    <section id="about" class="tab-section hidden-tab">
         <div class="section-title" data-aos="fade-up">
             <h2>About Me (मेरो बारेमा)</h2>
             <div class="underline"></div>
@@ -692,7 +695,7 @@
     </section>
 
     <!-- 3. HOMESTAY SECTION -->
-    <section id="homestay" class="tab-section">
+    <section id="homestay" class="tab-section hidden-tab">
         <div class="section-title" data-aos="fade-up">
             <h2>Village Homestay Experience</h2>
             <div class="underline"></div>
@@ -730,7 +733,7 @@
     </section>
 
     <!-- 4. PROJECTS & VIDEOS SECTION -->
-    <section id="projects" class="tab-section" style="background: white; border-radius: 60px 60px 0 0;">
+    <section id="projects" class="tab-section hidden-tab" style="background: white; border-radius: 60px 60px 0 0;">
         <div class="section-title" data-aos="fade-up">
             <h2>Our Projects &amp; Videos</h2>
             <div class="underline"></div>
@@ -755,8 +758,32 @@
         </div>
     </section>
 
-    <!-- 5. SUPPORT & ADVERTISE SECTION -->
-    <section id="support" class="tab-section" style="background: #ffffff; text-align: center;">
+    <!-- 5. WORDPRESS ARTICLES SECTION (छुट्टै मेनु खोल्दा लेखहरू मात्र देखिने) -->
+    <section id="articles" class="tab-section hidden-tab" style="background: #ffffff; text-align: center;">
+        <div class="section-title" data-aos="fade-up">
+            <h2>पछिल्ला लेखहरू (Latest Articles)</h2>
+            <div class="underline"></div>
+            <p style="color: #64748b; max-width: 720px; margin: 0 auto;">
+                <strong>kaflesantosh.wordpress.com</strong> मा प्रकाशित नयाँ तथा पुराना लेखहरू यहाँ सिधै देखिन्छन्:
+            </p>
+        </div>
+
+        <div id="wp-posts-grid" class="grid">
+            <p style="grid-column: 1 / -1; color: #64748b;">WordPress बाट लेखहरू लोड हुँदैछन्...</p>
+        </div>
+
+        <div style="margin-top: 38px; display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;">
+            <a href="https://kaflesantosh.wordpress.com" target="_blank" rel="noopener noreferrer" class="btn" style="background: #334155;">
+                <i class="fab fa-wordpress"></i> सबै लेख WordPress मा पढ्नुहोस्
+            </a>
+            <button onclick="openTab('home')" class="btn" style="background: var(--primary);">
+                <i class="fas fa-home"></i> Home मा फर्कनुहोस्
+            </button>
+        </div>
+    </section>
+
+    <!-- 6. SUPPORT & ADVERTISE SECTION -->
+    <section id="support" class="tab-section hidden-tab" style="background: #ffffff; text-align: center;">
         <div class="section-title" data-aos="fade-up">
             <h2>Support &amp; Advertise</h2>
             <div class="underline"></div>
@@ -805,8 +832,8 @@
         </div>
     </div>
 
-    <!-- 6. JOIN & CONTACT + MESSAGE BOX SECTION -->
-    <div id="contact" class="tab-section">
+    <!-- 7. JOIN & CONTACT + MESSAGE BOX SECTION -->
+    <div id="contact" class="tab-section hidden-tab">
         <section id="footer-actions" style="text-align: center; padding: 80px 10% 40px; background: #f1f5f9; border-radius: 60px 60px 0 0;">
             <div data-aos="fade-up">
                 <h2 style="font-size: 2.2rem; font-weight: 800; margin-bottom: 30px; color: #1f2937;">Join My Journey</h2>
@@ -894,14 +921,14 @@
         </div>
         <div class="ai-chat-messages" id="aiChatMessages">
             <div class="ai-msg bot">
-                नमस्ते! म सन्तोष काफ्ले ('स्पन्दन') को AI सहायक हुँ। होमस्टे, डकुमेन्ट्री, विज्ञापन वा सम्पर्कबारे के जान्न चाहनुहुन्छ?
+                नमस्ते! म सन्तोष काफ्ले ('स्पन्दन') को AI सहायक हुँ। होमस्टे, लेखहरू, डकुमेन्ट्री, विज्ञापन वा सम्पर्कबारे के जान्न चाहनुहुन्छ?
             </div>
         </div>
         <div class="ai-quick-chips">
             <button class="ai-chip" onclick="askAiPreset('होमस्टे बारे जानकारी')">होमस्टे बारे</button>
+            <button class="ai-chip" onclick="askAiPreset('लेखहरू पढ्न')">लेखहरू</button>
             <button class="ai-chip" onclick="askAiPreset('सम्पर्क नम्बर')">सम्पर्क</button>
             <button class="ai-chip" onclick="askAiPreset('विज्ञापन वा सहयोग')">विज्ञापन / सहयोग</button>
-            <button class="ai-chip" onclick="askAiPreset('तपाईंको परिचय')">परिचय</button>
         </div>
         <div class="ai-chat-input">
             <input type="text" id="aiUserInput" placeholder="आफ्नो प्रश्न लेख्नुहोस्..." onkeypress="if(event.key==='Enter') sendAiQuery()">
@@ -920,7 +947,6 @@
         }
 
         function getApproxNepaliDate(now) {
-            // वि.सं. २०८३ को महिना दिन तालिका (अनुमानित सटीक रूपान्तरण)
             const bsMonths = [
                 { name: "वैशाख", days: 31 }, { name: "जेठ", days: 31 }, { name: "असार", days: 32 },
                 { name: "साउन", days: 31 }, { name: "भदौ", days: 31 }, { name: "असोज", days: 30 },
@@ -929,7 +955,6 @@
             ];
             const nepaliDays = ["आइतबार", "सोमबार", "मंगलबार", "बुधबार", "बिहीबार", "शुक्रबार", "शनिबार"];
 
-            // आधार मिति: 2026-04-14 = 2083-01-01 (वैशाख १, २०८३)
             const baseAd = new Date(2026, 3, 14);
             const currentAd = new Date(now.getFullYear(), now.getMonth(), now.getDate());
             let diffDays = Math.floor((currentAd - baseAd) / (1000 * 60 * 60 * 24));
@@ -980,7 +1005,6 @@
 
             if (tabName === 'all') {
                 sections.forEach(sec => sec.classList.remove('hidden-tab'));
-                window.scrollTo({ top: 0, behavior: 'smooth' });
             } else {
                 sections.forEach(sec => {
                     if (sec.id === tabName) {
@@ -989,15 +1013,16 @@
                         sec.classList.add('hidden-tab');
                     }
                 });
-                window.scrollTo({ top: 0, behavior: 'smooth' });
             }
 
-            // मोबाइल मेनु बन्द गर्ने
+            window.scrollTo({ top: 0, behavior: 'smooth' });
             document.getElementById('navList').classList.remove('show-mobile');
 
-            // About खोल्दा टाइपराइटर पुनः सुरु गर्ने
             if (tabName === 'about' || tabName === 'all') {
                 startAboutTypewriter();
+            }
+            if (tabName === 'articles' || tabName === 'all') {
+                loadWordPressPosts();
             }
         }
 
@@ -1025,9 +1050,73 @@
             }
             typeChar();
         }
-        window.addEventListener('load', startAboutTypewriter);
 
-        /* ४. eSewa Modal */
+        /* ४. WordPress.com बाट नयाँ पोस्टहरू तान्ने फङ्सन */
+        let wpLoadedOnce = false;
+        function loadWordPressPosts() {
+            const grid = document.getElementById("wp-posts-grid");
+            if (!grid) return;
+
+            const apiUrl = "https://public-api.wordpress.com/rest/v1.1/sites/kaflesantosh.wordpress.com/posts/?number=9";
+
+            fetch(apiUrl)
+                .then(response => {
+                    if (!response.ok) throw new Error("Network response was not ok");
+                    return response.json();
+                })
+                .then(data => {
+                    if (!data.posts || data.posts.length === 0) {
+                        grid.innerHTML = '<p style="grid-column: 1 / -1; color: #64748b;">अहिलेसम्म कुनै लेख प्रकाशित भएको छैन।</p>';
+                        return;
+                    }
+
+                    grid.innerHTML = "";
+                    data.posts.forEach(post => {
+                        const tempDiv = document.createElement("div");
+                        tempDiv.innerHTML = post.excerpt || "";
+                        const plainExcerpt = (tempDiv.textContent || tempDiv.innerText || "").trim();
+                        const shortText = plainExcerpt.length > 130 ? plainExcerpt.slice(0, 130) + "..." : plainExcerpt;
+
+                        const imgSrc = post.featured_image || "sk001.jpg";
+                        const pubDate = post.date ? new Date(post.date).toLocaleDateString("en-US", {
+                            year: "numeric", month: "short", day: "numeric"
+                        }) : "";
+
+                        const card = document.createElement("div");
+                        card.className = "card";
+                        card.innerHTML = `
+                            <img src="${imgSrc}" alt="${post.title}" onerror="this.src='sk001.jpg';">
+                            <div class="card-body" style="text-align: left;">
+                                <small style="color: #64748b; display: block; margin-bottom: 6px;">${pubDate}</small>
+                                <h3 style="font-size: 1.15rem; margin-bottom: 10px;">${post.title}</h3>
+                                <p style="font-size: 0.92rem; color: #475569; margin-bottom: 16px;">${shortText}</p>
+                                <a href="${post.URL}" target="_blank" rel="noopener noreferrer" class="btn" style="padding: 9px 18px; font-size: 0.88rem;">
+                                    पूरा पढ्नुहोस् <i class="fas fa-arrow-right"></i>
+                                </a>
+                            </div>
+                        `;
+                        grid.appendChild(card);
+                    });
+                    wpLoadedOnce = true;
+                })
+                .catch(() => {
+                    grid.innerHTML = `
+                        <div style="grid-column: 1 / -1; text-align: center; color: #64748b;">
+                            <p style="margin-bottom: 12px;">लेखहरू स्वचालित लोड गर्न सकिएन। सिधै WordPress ब्लगमा जानुहोस्:</p>
+                            <a href="https://kaflesantosh.wordpress.com" target="_blank" rel="noopener noreferrer" class="btn">
+                                kaflesantosh.wordpress.com खोल्नुहोस्
+                            </a>
+                        </div>
+                    `;
+                });
+        }
+
+        window.addEventListener("load", () => {
+            startAboutTypewriter();
+            loadWordPressPosts();
+        });
+
+        /* ५. eSewa Modal */
         function openEsewa() {
             document.getElementById("esewaModal").style.display = "flex";
         }
@@ -1041,7 +1130,7 @@
             }
         };
 
-        /* ५. म्यासेज बक्स पठाउने (WhatsApp / Email) */
+        /* ६. म्यासेज बक्स पठाउने (WhatsApp / Email) */
         function sendVisitorMessage(e) {
             e.preventDefault();
             const name = document.getElementById('senderName').value.trim();
@@ -1066,13 +1155,16 @@
             window.location.href = `mailto:kaflesantosh9@gmail.com?subject=${subject}&body=${body}`;
         }
 
-        /* ६. AI अटो सन्देश रिप्लाई (AI Auto-Reply) */
+        /* ७. AI अटो सन्देश रिप्लाई (AI Auto-Reply) */
         function toggleAiChat() {
             document.getElementById('aiChatBox').classList.toggle('open');
         }
 
         function getAiAutoReply(input) {
             const q = input.toLowerCase();
+            if (q.includes('article') || q.includes('लेख') || q.includes('ब्लग') || q.includes('wordpress')) {
+                return "तपाईं 'Articles (लेखहरू)' मेनुमा क्लिक गरेर kaflesantosh.wordpress.com का पछिल्ला लेखहरू यहीँ पढ्न वा सिधै WordPress ब्लगमा जान सक्नुहुन्छ।";
+            }
             if (q.includes('homestay') || q.includes('होमस्टे') || q.includes('गाउँ') || q.includes('खाना')) {
                 return "हाम्रो ग्रामीण होमस्टेमा अर्गानिक ढिँडो, लोकल परिकार, सूर्योदयको मनमोहक दृश्य र ट्रेकिङको अनुभव लिन सकिन्छ। बुकिङका लागि WhatsApp (9749835484) मा सम्पर्क गर्नुहोला।";
             }
@@ -1088,7 +1180,7 @@
             if (q.includes('video') || q.includes('youtube') || q.includes('भिडियो') || q.includes('डकुमेन्ट्री')) {
                 return "उहाँको डकुमेन्ट्री 'The Hidden Village' हेर्न 'Projects' मेनुमा जानुहोस् वा YouTube च्यानल (youtube.com/santoshkafle) सब्स्क्राइब गर्नुहोस्।";
             }
-            return "धन्यवाद! तपाईंको सन्देश प्राप्त भयो। विस्तृत जानकारीका लागि कृपया तलको Message Box वा WhatsApp (+977-9749835484) मार्फत सिधै सन्तोष काफ्लेज्यूलाई सम्पर्क गर्नुहोला।";
+            return "धन्यवाद! तपाईंको सन्देश प्राप्त भयो। विस्तृत जानकारीका लागि कृपया Contact & Message मेनुको Message Box वा WhatsApp (+977-9749835484) मार्फत सिधै सन्तोष काफ्लेज्यूलाई सम्पर्क गर्नुहोला।";
         }
 
         function appendAiMessage(text, sender) {
