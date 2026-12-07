@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>लेख विवरण | ब्लग</title>
+  <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Mukta', sans-serif;
+      background: #f6f7f9;
+      color: #16202a;
+      margin: 0;
+      line-height: 1.8;
+    }
+    .topbar {
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 1rem 1.5rem;
+    }
+    .topbar-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .topbar a {
+      color: #1e40af;
+      text-decoration: none;
+      font-weight: 700;
+    }
+    .article-container {
+      max-width: 900px;
+      margin: 2.5rem auto;
+      padding: 0 1.5rem 3rem;
+    }
+    .article-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 2rem;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+    }
+    .article-card img {
+      width: 100%;
+      max-height: 480px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 1.5rem;
+    }
+    .article-card h1 {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+    .article-date {
+      color: #52606d;
+      margin-bottom: 1.25rem;
+      display: block;
+    }
+    .article-body {
+      color: #334155;
+      font-size: 1.08rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html">← ब्लग मुख्य पेजमा फर्कनुहोस्</a>
+      <a href="all-posts.html">सबै पोस्ट पेज →</a>
+    </div>
+  </header>
+
+  <main class="article-container">
+    <article class="article-card" id="detailBox"></article>
+  </main>
+
+  <script>
+    const items = {
+      'money-pay-under-table': {
+        title: 'Money Pay Under Table',
+        date: 'August 2024',
+        image: 'https://kaflesantosh.wordpress.com/wp-content/uploads/2024/08/money-pay-under-table.png',
+        body: 'यहाँ "Money Pay Under Table" विषयसँग सम्बन्धित पूरा लेख, टिप्पणी वा सन्दर्भ सामग्री राख्न सकिन्छ।'
+      },
+      'gallery-1000116432': {
+        title: 'तस्बिर तथा टिप्पणी — १०००११६४३२',
+        date: 'August 2024',
+        image: 'https://kaflesantosh.wordpress.com/wp-content/uploads/2024/08/1000116432.jpg?w=960',
+        body: 'यहाँ तस्बिरको पृष्ठभूमि, स्थान र विवरण छुट्टै पेजमा सफासँग प्रस्तुत गर्न सकिन्छ।'
+      }
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const key = params.get('id') || 'money-pay-under-table';
+    const current = items[key] || items['money-pay-under-table'];
+
+    document.title = current.title + ' | ब्लग';
+    document.getElementById('detailBox').innerHTML = `
+      <img src="${current.image}" alt="${current.title}" />
+      <h1>${current.title}</h1>
+      <span class="article-date">${current.date}</span>
+      <div class="article-body"><p>${current.body}</p></div>
+    `;
+  </script>
+</body>
+</html>
