@@ -11,8 +11,8 @@
     
     <style>
         :root {
-            --primary: #003893;      /* नेपाली झन्डाको नीलो */
-            --crimson: #dc143c;      /* नेपाली सिम्रिक रातो */
+            --primary: #003893;
+            --crimson: #dc143c;
             --secondary: #10b981;
             --accent: #f59e0b;
             --text-dark: #1f2937;
@@ -35,7 +35,6 @@
             overflow-x: hidden;
         }
 
-        /* नेपाली ढाका शैलीको शीर्ष बोर्डर */
         .dhaka-border {
             height: 8px;
             width: 100%;
@@ -56,7 +55,6 @@
             z-index: 1002;
         }
 
-        /* मिति र समय पट्टी (Top Bar) */
         .top-datetime-bar {
             position: fixed;
             top: 8px;
@@ -80,7 +78,6 @@
             font-weight: 500;
         }
 
-        /* नेभिगेसन बार */
         nav {
             position: fixed;
             top: 40px;
@@ -114,7 +111,6 @@
             cursor: pointer;
         }
 
-        /* फहराइरहेको नेपाली झन्डा */
         .nepal-flag-box {
             display: inline-flex;
             align-items: center;
@@ -164,7 +160,6 @@
             cursor: pointer;
         }
 
-        /* सेक्सनहरू */
         section {
             padding: 135px 10% 80px;
         }
@@ -204,7 +199,6 @@
             border-radius: 10px;
         }
 
-        /* Hero Section */
         .hero {
             display: flex;
             align-items: center;
@@ -243,7 +237,6 @@
         .hero-content span { color: var(--primary); }
         .hero-content p { font-size: 1.08rem; color: #64748b; margin-bottom: 28px; max-width: 520px; }
 
-        /* About Section + Typewriter */
         .about-container {
             display: flex;
             align-items: center;
@@ -282,7 +275,6 @@
             50%, 100% { opacity: 0; }
         }
 
-        /* Grid & Cards */
         .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 30px; }
         .card {
             background: var(--white);
@@ -298,7 +290,6 @@
         .card-body { padding: 24px; }
         .card-body h3 { margin-bottom: 10px; color: var(--text-dark); }
 
-        /* Video Container */
         .video-container {
             position: relative;
             padding-bottom: 56.25%;
@@ -309,7 +300,6 @@
         }
         .video-container iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
 
-        /* Buttons */
         .btn {
             padding: 14px 30px;
             background: var(--primary);
@@ -327,10 +317,9 @@
         }
         .btn:hover { transform: translateY(-2px); opacity: 0.94; }
 
-        /* Message Box Form */
         .message-box-card {
-            max-width: 680px;
-            margin: 0 auto 45px;
+            max-width: 780px;
+            margin: 0 auto 35px;
             background: var(--white);
             padding: 35px;
             border-radius: 28px;
@@ -360,6 +349,7 @@
             color: var(--text-dark);
         }
         .form-group input,
+        .form-group select,
         .form-group textarea {
             width: 100%;
             padding: 12px 15px;
@@ -368,8 +358,10 @@
             font-size: 0.95rem;
             outline: none;
             transition: 0.3s;
+            background: #fff;
         }
         .form-group input:focus,
+        .form-group select:focus,
         .form-group textarea:focus {
             border-color: var(--primary);
             box-shadow: 0 0 0 3px rgba(0, 56, 147, 0.1);
@@ -382,7 +374,6 @@
             margin-top: 10px;
         }
 
-        /* Social Links */
         .social-links { display: flex; justify-content: center; gap: 22px; margin-top: 25px; flex-wrap: wrap; }
         .social-links a {
             font-size: 1.5rem;
@@ -413,7 +404,6 @@
             border-top: 5px solid var(--crimson);
         }
 
-        /* Floating WhatsApp (Right) */
         .whatsapp-float {
             position: fixed;
             width: 58px;
@@ -434,7 +424,6 @@
         }
         .whatsapp-float:hover { transform: scale(1.08); }
 
-        /* AI Auto-Reply Chatbot Widget (Left) */
         .ai-chat-toggle {
             position: fixed;
             bottom: 30px;
@@ -607,10 +596,8 @@
 </head>
 <body>
 
-    <!-- नेपाली ढाका बोर्डर -->
     <div class="dhaka-border"></div>
 
-    <!-- अङ्ग्रेजी र नेपाली मिति तथा लाइभ समय -->
     <div class="top-datetime-bar">
         <div class="datetime-item">
             <i class="far fa-calendar-alt"></i>
@@ -626,20 +613,16 @@
         </div>
     </div>
 
-    <!-- नेभिगेसन बार (छुट्टाछुट्टै मेनु खुल्ने सुविधासहित) -->
     <nav id="navbar">
         <div class="brand-wrap">
             <a onclick="openTab('home')" class="logo">
                 <i class="fas fa-mountain"></i> SANTOSH KAFLE
             </a>
-            <!-- फहराइरहेको नेपाली झन्डा (SVG) -->
             <span class="nepal-flag-box" title="नेपालको राष्ट्रिय झन्डा">
                 <svg width="26" height="32" viewBox="0 0 60 72" xmlns="http://www.w3.org/2000/svg">
                     <polygon points="4,4 54,32 22,32 56,66 4,66" fill="#DC143C" stroke="#003893" stroke-width="4" stroke-linejoin="round"/>
-                    <!-- चन्द्रमा -->
                     <circle cx="19" cy="22" r="5.5" fill="#FFFFFF"/>
                     <circle cx="19" cy="20" r="4.5" fill="#DC143C"/>
-                    <!-- सूर्य -->
                     <circle cx="20" cy="49" r="6.5" fill="#FFFFFF"/>
                 </svg>
             </span>
@@ -655,6 +638,7 @@
             <li><a onclick="openTab('homestay')" id="tab-homestay">Homestay</a></li>
             <li><a onclick="openTab('projects')" id="tab-projects">Projects</a></li>
             <li><a onclick="openTab('articles')" id="tab-articles">Articles (लेखहरू)</a></li>
+            <li><a onclick="openTab('ward')" id="tab-ward">वडा प्रोफाइल (Ward 8)</a></li>
             <li><a onclick="openTab('support')" id="tab-support">Support</a></li>
             <li><a onclick="openTab('contact')" id="tab-contact">Contact &amp; Message</a></li>
             <li><a onclick="openTab('all')" id="tab-all">सबै (All)</a></li>
@@ -670,7 +654,7 @@
             <div style="display: flex; gap: 15px; flex-wrap: wrap;">
                 <button onclick="openTab('contact')" class="btn">Contact Me</button>
                 <button onclick="openTab('projects')" class="btn" style="background: var(--white); color: var(--primary); border: 2px solid var(--primary);">View My Work</button>
-                <button onclick="openTab('articles')" class="btn" style="background: var(--crimson);">लेखहरू पढ्नुहोस्</button>
+                <button onclick="openTab('ward')" class="btn" style="background: var(--crimson);">वडा ८ प्रोफाइल</button>
             </div>
         </div>
         <div class="hero-img" data-aos="fade-left">
@@ -678,7 +662,7 @@
         </div>
     </section>
 
-    <!-- 2. ABOUT SECTION (टाइप हुँदै जाने इफेक्टसहित) -->
+    <!-- 2. ABOUT SECTION -->
     <section id="about" class="tab-section hidden-tab">
         <div class="section-title" data-aos="fade-up">
             <h2>About Me (मेरो बारेमा)</h2>
@@ -758,13 +742,13 @@
         </div>
     </section>
 
-    <!-- 5. WORDPRESS ARTICLES SECTION (छुट्टै मेनु खोल्दा लेखहरू मात्र देखिने) -->
+    <!-- 5. WORDPRESS ARTICLES SECTION -->
     <section id="articles" class="tab-section hidden-tab" style="background: #ffffff; text-align: center;">
         <div class="section-title" data-aos="fade-up">
             <h2>पछिल्ला लेखहरू (Latest Articles)</h2>
             <div class="underline"></div>
             <p style="color: #64748b; max-width: 720px; margin: 0 auto;">
-                <strong>kaflesantosh.wordpress.com</strong> मा प्रकाशित नयाँ तथा पुराना लेखहरू 
+                <strong>kaflesantosh.wordpress.com</strong> मा प्रकाशित नयाँ तथा पुराना लेखहरू यहाँ सिधै देखिन्छन्:
             </p>
         </div>
 
@@ -782,7 +766,111 @@
         </div>
     </section>
 
-    <!-- 6. SUPPORT & ADVERTISE SECTION -->
+    <!-- 6. WARD 8 PROFILE SECTION (डेटा इन्पुट खुला, भरिएको डेटा हेर्न पासवर्ड प्रोटेक्टेड) -->
+    <section id="ward" class="tab-section hidden-tab" style="background: #ffffff; text-align: left;">
+        <div class="section-title" data-aos="fade-up">
+            <h2>देवदह नगरपालिका – वडा नं. ८ प्रोफाइल</h2>
+            <div class="underline"></div>
+            <p style="color: #64748b; max-width: 760px; margin: 0 auto;">
+                पालिका: <strong>देवदह नगरपालिका</strong> | वडा नं.: <strong>८</strong> | जिल्ला: <strong>रुपन्देही</strong> | प्रदेश: <strong>लुम्बिनी प्रदेश</strong>
+            </p>
+        </div>
+
+        <div class="card" style="padding: 25px; margin-bottom: 30px; border-left: 5px solid var(--crimson);">
+            <h3 style="color: var(--primary); margin-bottom: 12px;"><i class="fas fa-landmark"></i> आधारभूत वडा विवरण (Ward Profile)</h3>
+            <div style="overflow-x: auto;">
+                <table style="width: 100%; border-collapse: collapse; font-size: 0.92rem;">
+                    <thead>
+                        <tr style="background: #f1f5f9;">
+                            <th style="border: 1px solid #cbd5e1; padding: 8px;">Field ID</th>
+                            <th style="border: 1px solid #cbd5e1; padding: 8px;">विवरण</th>
+                            <th style="border: 1px solid #cbd5e1; padding: 8px;">मान</th>
+                            <th style="border: 1px solid #cbd5e1; padding: 8px;">प्रमाणित?</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td style="border: 1px solid #cbd5e1; padding: 8px;">WP001</td><td style="border: 1px solid #cbd5e1; padding: 8px;">पालिका / Municipality</td><td style="border: 1px solid #cbd5e1; padding: 8px;">देवदह नगरपालिका</td><td style="border: 1px solid #cbd5e1; padding: 8px;">होइन</td></tr>
+                        <tr><td style="border: 1px solid #cbd5e1; padding: 8px;">WP002</td><td style="border: 1px solid #cbd5e1; padding: 8px;">वडा नं. / Ward No.</td><td style="border: 1px solid #cbd5e1; padding: 8px;">८</td><td style="border: 1px solid #cbd5e1; padding: 8px;">होइन</td></tr>
+                        <tr><td style="border: 1px solid #cbd5e1; padding: 8px;">WP003</td><td style="border: 1px solid #cbd5e1; padding: 8px;">जिल्ला / District</td><td style="border: 1px solid #cbd5e1; padding: 8px;">रुपन्देही</td><td style="border: 1px solid #cbd5e1; padding: 8px;">होइन</td></tr>
+                        <tr><td style="border: 1px solid #cbd5e1; padding: 8px;">WP004</td><td style="border: 1px solid #cbd5e1; padding: 8px;">प्रदेश / Province</td><td style="border: 1px solid #cbd5e1; padding: 8px;">लुम्बिनी प्रदेश</td><td style="border: 1px solid #cbd5e1; padding: 8px;">होइन</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3 style="color: var(--primary); margin: 22px 0 12px;"><i class="fas fa-tools"></i> दर्ता पूर्वाधार अभिलेख (स्रोत: आर्थिक सर्वेक्षण २०८०/०८१, पृष्ठ ३२)</h3>
+            <ul style="padding-left: 20px; color: #334155; font-size: 0.92rem; line-height: 1.7;">
+                <li><strong>INF-0001 (विशालनगर):</strong> हाटबजार — <em>बुधबारै हाटबजार</em> (प्राथमिकता: मध्यम)</li>
+                <li><strong>INF-0002 (बंगाली):</strong> हाटबजार — <em>बंगाली हाटबजार</em> (प्राथमिकता: मध्यम)</li>
+                <li><strong>INF-0003 (टोल नखुलेको):</strong> स्वास्थ्य — <em>आधारभूत स्वास्थ्य केन्द्र</em> (प्राथमिकता: उच्च)</li>
+            </ul>
+        </div>
+
+        <div class="message-box-card" style="max-width: 100%; margin-bottom: 35px;">
+            <h3><i class="fas fa-edit"></i> नयाँ डेटा प्रविष्ट गर्नुहोस् (डेटा इन्पुट — खुला)</h3>
+            <p class="sub">घरधुरी वा पूर्वाधारको नयाँ विवरण भर्नुहोस् (सबमिट गरेपछि Google Sheet मा सुरक्षित हुन्छ):</p>
+
+            <form id="wardInputForm" onsubmit="submitWardProfileData(event)">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px;">
+                    <div class="form-group">
+                        <label for="wpSheetType">विवरणको प्रकार *</label>
+                        <select id="wpSheetType">
+                            <option value="Households">घरधुरी विवरण (Households)</option>
+                            <option value="Infrastructure">पूर्वाधार विवरण (Infrastructure)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="wpTole">टोल / स्थानको नाम *</label>
+                        <input type="text" id="wpTole" placeholder="उदाहरण: विशालनगर / बंगाली" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="wpHeadOrName">घरमूलीको नाम / पूर्वाधारको नाम *</label>
+                        <input type="text" id="wpHeadOrName" placeholder="नाम लेख्नुहोस्" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="wpCount">सदस्य संख्या / परिमाण *</label>
+                        <input type="number" id="wpCount" min="0" placeholder="संख्या लेख्नुहोस्" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="wpOccupationOrType">मुख्य पेशा / पूर्वाधार प्रकार</label>
+                        <input type="text" id="wpOccupationOrType" placeholder="कृषि, व्यापार, सडक, स्वास्थ्य आदि">
+                    </div>
+                    <div class="form-group">
+                        <label for="wpRemarks">कैफियत / अवस्था</label>
+                        <input type="text" id="wpRemarks" placeholder="अवस्था वा सुझाव">
+                    </div>
+                </div>
+
+                <div class="msg-btn-group">
+                    <button type="submit" class="btn" style="background: var(--secondary);">
+                        <i class="fas fa-save"></i> डेटा सुरक्षित गर्नुहोस् (Submit)
+                    </button>
+                </div>
+                <p id="wpSaveStatus" style="text-align: center; margin-top: 12px; font-weight: 600;"></p>
+            </form>
+        </div>
+
+        <div class="message-box-card" style="max-width: 100%; border-top-color: var(--crimson);">
+            <h3 style="color: var(--crimson);"><i class="fas fa-lock"></i> भरिएको डेटा हेर्नुहोस् (पासवर्ड सुरक्षित)</h3>
+            <p class="sub">पहिले भरिएका अभिलेख हेर्न सही पासवर्ड प्रविष्ट गर्नुहोस्:</p>
+
+            <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 18px;">
+                <select id="wpViewSheet" style="padding: 11px 14px; border: 1.5px solid #cbd5e1; border-radius: 12px;">
+                    <option value="Households">Households Sheet</option>
+                    <option value="Infrastructure">Infrastructure Sheet</option>
+                </select>
+                <input type="password" id="wpAccessPassword" placeholder="पासवर्ड राख्नुहोस्" style="padding: 11px 15px; border: 1.5px solid #cbd5e1; border-radius: 12px; min-width: 220px;">
+                <button type="button" onclick="viewProtectedWardSheet()" class="btn" style="background: var(--crimson);">
+                    <i class="fas fa-unlock-alt"></i> डेटा हेर्नुहोस्
+                </button>
+            </div>
+
+            <div id="wpProtectedDataContainer" style="overflow-x: auto; text-align: center; color: #64748b;">
+                पासवर्ड हालेपछि मात्र सुरक्षित तालिका यहाँ खुल्नेछ।
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. SUPPORT & ADVERTISE SECTION -->
     <section id="support" class="tab-section hidden-tab" style="background: #ffffff; text-align: center;">
         <div class="section-title" data-aos="fade-up">
             <h2>Support &amp; Advertise</h2>
@@ -811,28 +899,22 @@
         </div>
     </section>
 
-    <!-- eSewa Modal -->
     <div id="esewaModal" style="display:none; position:fixed; z-index:9999; left:0; top:0; width:100%; height:100%; background:rgba(0,0,0,0.85); align-items:center; justify-content:center; backdrop-filter: blur(5px);">
         <div style="background:white; padding:40px; border-radius:30px; text-align:center; max-width:420px; width:90%; position:relative; box-shadow: 0 20px 50px rgba(0,0,0,0.3);">
             <span onclick="closeEsewa()" style="position:absolute; right:25px; top:15px; font-size:35px; cursor:pointer; color:#888;">&times;</span>
-            
             <img src="https://upload.wikimedia.org/wikipedia/commons/f/ff/Esewa_logo.webp" alt="eSewa Logo" style="width:140px; margin-bottom:20px;">
-            
             <h3 style="color:#60bb46; margin-bottom:20px;">Donate via eSewa</h3>
-            
             <div style="background:#f8fafc; padding:20px; border-radius:20px; border: 2px solid #60bb46; margin-bottom:20px;">
                 <img src="esewa001.jpg" alt="eSewa QR" style="width:200px; height:200px; object-fit:contain; margin-bottom:15px;">
                 <p style="font-weight:700; font-size:1.4rem; color:#333; margin: 5px 0;">ID: 9749835484</p>
                 <p style="color:#666; font-size:1.1rem; font-weight: 500;">Santosh Kafle</p>
             </div>
-            
             <p style="font-size:0.9rem; color:#64748b; line-height:1.5;">तपाईंले सहयोग गरेको रकमको विवरण सुरक्षित राख्नुहोला। धन्यवाद!</p>
-            
             <button onclick="closeEsewa()" class="btn" style="background:#60bb46; margin-top:20px; width:100%; justify-content:center;">Done</button>
         </div>
     </div>
 
-    <!-- 7. JOIN & CONTACT + MESSAGE BOX SECTION -->
+    <!-- 8. JOIN & CONTACT + MESSAGE BOX SECTION -->
     <div id="contact" class="tab-section hidden-tab">
         <section id="footer-actions" style="text-align: center; padding: 80px 10% 40px; background: #f1f5f9; border-radius: 60px 60px 0 0;">
             <div data-aos="fade-up">
@@ -859,7 +941,6 @@
                 <div class="underline"></div>
             </div>
 
-            <!-- म्यासेज बक्स (Message Box) -->
             <div class="message-box-card" data-aos="fade-up">
                 <h3><i class="fas fa-paper-plane"></i> सन्देश पठाउनुहोस् (Message Box)</h3>
                 <p class="sub">होमस्टे बुकिङ, विज्ञापन वा कुनै जिज्ञासा भए यहाँ सन्देश लेखेर पठाउनुहोस्:</p>
@@ -899,16 +980,14 @@
     </div>
 
     <footer>
-        <p>&copy; 2026 Santosh Kafle  | <span style="color: #60a5fa;">www.santoshkafle.com.np</span></p>
+        <p>&copy; 2026 Santosh Kafle ('Spandan') | <span style="color: #60a5fa;">www.santoshkafle.com.np</span></p>
         <p style="font-size: 0.85rem; margin-top: 8px; opacity: 0.75;">Created for: Village Homestays and Hidden Gems of Nepal 🇳🇵</p>
     </footer>
 
-    <!-- Floating WhatsApp -->
     <a href="https://wa.me/9779749835484" class="whatsapp-float" target="_blank" title="WhatsApp मा कुरा गर्नुहोस्">
         <i class="fab fa-whatsapp"></i>
     </a>
 
-    <!-- AI Auto-Reply Assistant Widget -->
     <button class="ai-chat-toggle" onclick="toggleAiChat()">
         <i class="fas fa-robot"></i>
         <span>AI सन्देश सहायक</span>
@@ -921,14 +1000,14 @@
         </div>
         <div class="ai-chat-messages" id="aiChatMessages">
             <div class="ai-msg bot">
-                नमस्ते! म सन्तोष काफ्लेको AI सहायक हुँ। होमस्टे, लेखहरू, डकुमेन्ट्री, विज्ञापन वा सम्पर्कबारे के जान्न चाहनुहुन्छ?
+                नमस्ते! म सन्तोष काफ्ले ('स्पन्दन') को AI सहायक हुँ। होमस्टे, लेखहरू, वडा ८ प्रोफाइल, विज्ञापन वा सम्पर्कबारे के जान्न चाहनुहुन्छ?
             </div>
         </div>
         <div class="ai-quick-chips">
+            <button class="ai-chip" onclick="askAiPreset('वडा ८ प्रोफाइल')">वडा ८ प्रोफाइल</button>
             <button class="ai-chip" onclick="askAiPreset('होमस्टे बारे जानकारी')">होमस्टे बारे</button>
             <button class="ai-chip" onclick="askAiPreset('लेखहरू पढ्न')">लेखहरू</button>
             <button class="ai-chip" onclick="askAiPreset('सम्पर्क नम्बर')">सम्पर्क</button>
-            <button class="ai-chip" onclick="askAiPreset('विज्ञापन वा सहयोग')">विज्ञापन / सहयोग</button>
         </div>
         <div class="ai-chat-input">
             <input type="text" id="aiUserInput" placeholder="आफ्नो प्रश्न लेख्नुहोस्..." onkeypress="if(event.key==='Enter') sendAiQuery()">
@@ -940,7 +1019,8 @@
     <script>
         AOS.init({ duration: 900, once: true });
 
-        /* १. अङ्ग्रेजी र नेपाली (वि.सं.) मिति र लाइभ समय */
+        const WARD_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwxtB4-ROeShYHo0GnzGpOak40Ox1czeMu958W-9dyNBkUFVyp05M8R3tDqvGY4cuJCkA/exec";
+
         function toNepaliDigits(str) {
             const npDigits = ['०', '१', '२', '३', '४', '५', '६', '७', '८', '९'];
             return String(str).replace(/[0-9]/g, d => npDigits[d]);
@@ -994,7 +1074,6 @@
         updateDateTime();
         setInterval(updateDateTime, 1000);
 
-        /* २. मेनुहरू छुट्टाछुट्टै खुल्ने (Tab Switcher) */
         function openTab(tabName) {
             const sections = document.querySelectorAll('.tab-section');
             const navLinks = document.querySelectorAll('#navList a');
@@ -1030,7 +1109,6 @@
             document.getElementById('navList').classList.toggle('show-mobile');
         }
 
-        /* ३. About Me टाइप हुँदै गएको जस्तो देखिने इफेक्ट */
         const aboutFullText = "In the literary world, I am widely known as 'Spandan'. I am not just a traveler, but a collector of stories from the shadows of rural life. The core objective of my writing and journalism is to promote rural tourism and preserve authentic Nepalese culture. (साहित्यिक जगतमा म 'स्पन्दन' उपनामले परिचित छु। ग्रामीण जीवनका लुकेका कथाहरू संकलन गर्दै नेपालको मौलिक संस्कृति र ग्रामीण पर्यटन प्रवर्द्धन गर्नु मेरो मुख्य उद्देश्य हो।)";
         let typingTimer = null;
 
@@ -1051,8 +1129,6 @@
             typeChar();
         }
 
-        /* ४. WordPress.com बाट नयाँ पोस्टहरू तान्ने फङ्सन */
-        let wpLoadedOnce = false;
         function loadWordPressPosts() {
             const grid = document.getElementById("wp-posts-grid");
             if (!grid) return;
@@ -1097,7 +1173,6 @@
                         `;
                         grid.appendChild(card);
                     });
-                    wpLoadedOnce = true;
                 })
                 .catch(() => {
                     grid.innerHTML = `
@@ -1116,7 +1191,98 @@
             loadWordPressPosts();
         });
 
-        /* ५. eSewa Modal */
+        async function submitWardProfileData(e) {
+            e.preventDefault();
+            const statusEl = document.getElementById("wpSaveStatus");
+            const sheetType = document.getElementById("wpSheetType").value;
+            const tole = document.getElementById("wpTole").value.trim();
+            const nameVal = document.getElementById("wpHeadOrName").value.trim();
+            const countVal = document.getElementById("wpCount").value.trim();
+            const extraVal = document.getElementById("wpOccupationOrType").value.trim();
+            const remarksVal = document.getElementById("wpRemarks").value.trim();
+
+            const payload = sheetType === "Infrastructure"
+                ? {
+                    sheetName: "Infrastructure",
+                    tole: tole,
+                    infraType: extraVal || "अन्य",
+                    name: nameVal,
+                    status: remarksVal || "प्रविष्ट गरिएको",
+                    beneficiaryHH: countVal,
+                    source: "देवदह वडा ८ वेब प्रणाली"
+                  }
+                : {
+                    sheetName: "Households",
+                    tole: tole,
+                    headName: nameVal,
+                    members: countVal,
+                    occupation: extraVal,
+                    remarks: remarksVal,
+                    source: "देवदह वडा ८ वेब प्रणाली"
+                  };
+
+            statusEl.style.color = "#003893";
+            statusEl.textContent = "डेटा पठाइँदैछ...";
+
+            try {
+                await fetch(WARD_SCRIPT_URL, {
+                    method: "POST",
+                    mode: "no-cors",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(payload)
+                });
+                statusEl.style.color = "#10b981";
+                statusEl.textContent = "धन्यवाद! तपाईंको डेटा सफलतापूर्वक दर्ता भयो।";
+                document.getElementById("wardInputForm").reset();
+            } catch (err) {
+                statusEl.style.color = "#dc143c";
+                statusEl.textContent = "डेटा पठाउन समस्या भयो।";
+            }
+        }
+
+        async function viewProtectedWardSheet() {
+            const pass = document.getElementById("wpAccessPassword").value;
+            const sheet = document.getElementById("wpViewSheet").value;
+            const container = document.getElementById("wpProtectedDataContainer");
+
+            if (!pass) {
+                container.innerHTML = '<p style="color:#dc143c; font-weight:600;">कृपया पासवर्ड राख्नुहोस्।</p>';
+                return;
+            }
+
+            container.innerHTML = "<p>डेटा प्रमाणित गरिँदैछ...</p>";
+
+            try {
+                const res = await fetch(`${WARD_SCRIPT_URL}?password=${encodeURIComponent(pass)}&sheet=${encodeURIComponent(sheet)}`);
+                const data = await res.json();
+
+                if (data.status !== "ok") {
+                    container.innerHTML = `<p style="color:#dc143c; font-weight:600;">${data.message || "पासवर्ड मिलेन।"}</p>`;
+                    return;
+                }
+
+                if (!data.rows || data.rows.length === 0) {
+                    container.innerHTML = "<p>यस Sheet मा अहिलेसम्म कुनै डेटा फेला परेन।</p>";
+                    return;
+                }
+
+                let tableHtml = '<table style="width:100%; border-collapse:collapse; font-size:0.88rem; margin-top:10px;">';
+                data.rows.forEach((r, rowIdx) => {
+                    const cellTag = rowIdx === 0 ? "th" : "td";
+                    const rowStyle = rowIdx === 0 ? "background:#e2e8f0; font-weight:700;" : "";
+                    tableHtml += `<tr style="${rowStyle}">`;
+                    r.forEach(col => {
+                        tableHtml += `<${cellTag} style="border:1px solid #cbd5e1; padding:8px; text-align:left;">${col ?? ""}</${cellTag}>`;
+                    });
+                    tableHtml += "</tr>";
+                });
+                tableHtml += "</table>";
+                container.innerHTML = tableHtml;
+            } catch (err) {
+                container.innerHTML = '<p style="color:#dc143c; font-weight:600;">डेटा लोड गर्न सकिएन। Web App अनुमति जाँच्नुहोस्।</p>';
+            }
+        }
+
         function openEsewa() {
             document.getElementById("esewaModal").style.display = "flex";
         }
@@ -1130,7 +1296,6 @@
             }
         };
 
-        /* ६. म्यासेज बक्स पठाउने (WhatsApp / Email) */
         function sendVisitorMessage(e) {
             e.preventDefault();
             const name = document.getElementById('senderName').value.trim();
@@ -1155,13 +1320,15 @@
             window.location.href = `mailto:kaflesantosh9@gmail.com?subject=${subject}&body=${body}`;
         }
 
-        /* ७. AI अटो सन्देश रिप्लाई (AI Auto-Reply) */
         function toggleAiChat() {
             document.getElementById('aiChatBox').classList.toggle('open');
         }
 
         function getAiAutoReply(input) {
             const q = input.toLowerCase();
+            if (q.includes('वडा') || q.includes('ward') || q.includes('देवदह') || q.includes('हाटबजार')) {
+                return "देवदह नगरपालिका – वडा नं. ८ (रुपन्देही, लुम्बिनी प्रदेश) को प्रोफाइल 'वडा प्रोफाइल (Ward 8)' मेनुमा छ। त्यहाँ नयाँ डेटा भर्न सकिन्छ र भरिएका डेटा हेर्न पासवर्ड चाहिन्छ।";
+            }
             if (q.includes('article') || q.includes('लेख') || q.includes('ब्लग') || q.includes('wordpress')) {
                 return "तपाईं 'Articles (लेखहरू)' मेनुमा क्लिक गरेर kaflesantosh.wordpress.com का पछिल्ला लेखहरू यहीँ पढ्न वा सिधै WordPress ब्लगमा जान सक्नुहुन्छ।";
             }
@@ -1170,15 +1337,6 @@
             }
             if (q.includes('contact') || q.includes('phone') || q.includes('सम्पर्क') || q.includes('नम्बर') || q.includes('whatsapp')) {
                 return "सन्तोष काफ्लेज्यूसँग सिधै सम्पर्क गर्न WhatsApp/फोन: +977-9749835484 वा इमेल: kaflesantosh9@gmail.com प्रयोग गर्न सक्नुहुन्छ।";
-            }
-            if (q.includes('advertise') || q.includes('विज्ञापन') || q.includes('donate') || q.includes('सहयोग') || q.includes('esewa')) {
-                return "व्यवसाय प्रवर्द्धन (विज्ञापन) वा सामाजिक कार्यमा सहयोग गर्न 'Support' मेनुमा रहेको eSewa QR (ID: 9749835484) वा WhatsApp बटन प्रयोग गर्न सक्नुहुन्छ।";
-            }
-            if (q.includes('who') || q.includes('about') || q.includes('को') || q.includes('परिचय') || q.includes('spandan')) {
-                return "सन्तोष काफ्ले ('स्पन्दन') एक पर्यटन पत्रकार, साहित्यकार र सामाजिक अभियन्ता हुनुहुन्छ। उहाँले नेपालका लुकेका गाउँहरू र मौलिक संस्कृतिलाई विश्वसामु चिनाउने काम गर्नुहुन्छ।";
-            }
-            if (q.includes('video') || q.includes('youtube') || q.includes('भिडियो') || q.includes('डकुमेन्ट्री')) {
-                return "उहाँको डकुमेन्ट्री 'The Hidden Village' हेर्न 'Projects' मेनुमा जानुहोस् वा YouTube च्यानल (youtube.com/santoshkafle) सब्स्क्राइब गर्नुहोस्।";
             }
             return "धन्यवाद! तपाईंको सन्देश प्राप्त भयो। विस्तृत जानकारीका लागि कृपया Contact & Message मेनुको Message Box वा WhatsApp (+977-9749835484) मार्फत सिधै सन्तोष काफ्लेज्यूलाई सम्पर्क गर्नुहोला।";
         }
