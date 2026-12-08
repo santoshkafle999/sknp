@@ -806,43 +806,184 @@
         </div>
 
         <div class="message-box-card" style="max-width: 100%; margin-bottom: 35px;">
-            <h3><i class="fas fa-edit"></i> नयाँ डेटा प्रविष्ट गर्नुहोस् (डेटा इन्पुट — खुला)</h3>
-            <p class="sub">घरधुरी वा पूर्वाधारको नयाँ विवरण भर्नुहोस् (सबमिट गरेपछि Google Sheet मा सुरक्षित हुन्छ):</p>
+            <h3><i class="fas fa-edit"></i> नयाँ डेटा प्रविष्ट गर्नुहोस् (Households का सबै १५ कोलम सहित)</h3>
+            <p class="sub">तलको फारममा घरधुरी (Households) वा पूर्वाधार (Infrastructure) छानी सबै विवरण भर्नुहोस्:</p>
 
             <form id="wardInputForm" onsubmit="submitWardProfileData(event)">
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px;">
+                <div class="form-group" style="max-width: 340px; margin: 0 auto 20px;">
+                    <label for="wpSheetType">विवरणको प्रकार छान्नुहोस् *</label>
+                    <select id="wpSheetType" onchange="toggleWardFormFields()">
+                        <option value="Households">घरधुरी विवरण (Households - १५ कोलम)</option>
+                        <option value="Infrastructure">पूर्वाधार विवरण (Infrastructure - १२ कोलम)</option>
+                    </select>
+                </div>
+
+                <!-- A. HOUSEHOLDS का सबै १५ वटै कोलम -->
+                <div id="householdsFieldsGrid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px;">
                     <div class="form-group">
-                        <label for="wpSheetType">विवरणको प्रकार *</label>
-                        <select id="wpSheetType">
-                            <option value="Households">घरधुरी विवरण (Households)</option>
-                            <option value="Infrastructure">पूर्वाधार विवरण (Infrastructure)</option>
+                        <label for="hhId">१. Household ID *</label>
+                        <input type="text" id="hhId" placeholder="उदाहरण: HH-0001 (खाली छोडे स्वतः बन्छ)">
+                    </div>
+                    <div class="form-group">
+                        <label for="hhTole">२. टोल / Tole *</label>
+                        <input type="text" id="hhTole" placeholder="उदाहरण: विशालनगर, बंगाली..." required>
+                    </div>
+                    <div class="form-group">
+                        <label for="hhHead">३. घरमूली (Head of Household) *</label>
+                        <input type="text" id="hhHead" placeholder="घरमूलीको पूरा नाम" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="hhMembers">४. घरधुरी सदस्य (कुल संख्या) *</label>
+                        <input type="number" id="hhMembers" min="1" placeholder="कुल परिवार संख्या" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="hhFemale">५. महिला संख्या *</label>
+                        <input type="number" id="hhFemale" min="0" placeholder="महिला सदस्य संख्या" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="hhMale">६. पुरुष संख्या *</label>
+                        <input type="number" id="hhMale" min="0" placeholder="पुरुष सदस्य संख्या" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="hhCaste">७. जातजाति / समुदाय *</label>
+                        <input type="text" id="hhCaste" placeholder="ब्राह्मण, क्षेत्री, मगर, थारु, दलित आदि" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="hhEducation">८. शिक्षा अवस्था *</label>
+                        <input type="text" id="hhEducation" placeholder="साक्षर, एसईई, स्नातक, निरक्षर आदि" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="hhOccupation">९. मुख्य पेशा *</label>
+                        <input type="text" id="hhOccupation" placeholder="कृषि, व्यापार, वैदेशिक रोजगार, नोकरी आदि" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="hhWater">१०. खानेपानी *</label>
+                        <select id="hhWater" required>
+                            <option value="">-- छान्नुहोस् --</option>
+                            <option value="धारा / पाइप पानी (हो)">धारा / पाइप पानी (हो)</option>
+                            <option value="ट्युबवेल / इनार (आंशिक)">ट्युबवेल / इनार (आंशिक)</option>
+                            <option value="अन्य स्रोत">अन्य स्रोत</option>
+                            <option value="नभएको">नभएको</option>
                         </select>
                     </div>
                     <div class="form-group">
-                        <label for="wpTole">टोल / स्थानको नाम *</label>
-                        <input type="text" id="wpTole" placeholder="उदाहरण: विशालनगर / बंगाली" required>
+                        <label for="hhToilet">११. शौचालय *</label>
+                        <select id="hhToilet" required>
+                            <option value="">-- छान्नुहोस् --</option>
+                            <option value="हो">हो (पक्की/सुरक्षित शौचालय)</option>
+                            <option value="आंशिक">आंशिक / सामान्य</option>
+                            <option value="होइन">होइन (नभएको)</option>
+                        </select>
                     </div>
                     <div class="form-group">
-                        <label for="wpHeadOrName">घरमूलीको नाम / पूर्वाधारको नाम *</label>
-                        <input type="text" id="wpHeadOrName" placeholder="नाम लेख्नुहोस्" required>
+                        <label for="hhElectricity">१२. विद्युत् *</label>
+                        <select id="hhElectricity" required>
+                            <option value="">-- छान्नुहोस् --</option>
+                            <option value="हो">हो (राष्ट्रिय प्रसारण जडान)</option>
+                            <option value="आंशिक">आंशिक / सोलार</option>
+                            <option value="होइन">होइन (नभएको)</option>
+                        </select>
                     </div>
                     <div class="form-group">
-                        <label for="wpCount">सदस्य संख्या / परिमाण *</label>
-                        <input type="number" id="wpCount" min="0" placeholder="संख्या लेख्नुहोस्" required>
+                        <label for="hhDisability">१३. अपाङ्गता भएका सदस्य *</label>
+                        <input type="text" id="hhDisability" placeholder="संख्या वा विवरण (नभए ० / छैन लेख्नुहोस्)" required>
                     </div>
                     <div class="form-group">
-                        <label for="wpOccupationOrType">मुख्य पेशा / पूर्वाधार प्रकार</label>
-                        <input type="text" id="wpOccupationOrType" placeholder="कृषि, व्यापार, सडक, स्वास्थ्य आदि">
+                        <label for="hhSource">१४. स्रोत (Source) *</label>
+                        <input type="text" id="hhSource" value="स्थानीय घरधुरी सर्वेक्षण" placeholder="तथ्याङ्क संकलन स्रोत" required>
                     </div>
                     <div class="form-group">
-                        <label for="wpRemarks">कैफियत / अवस्था</label>
-                        <input type="text" id="wpRemarks" placeholder="अवस्था वा सुझाव">
+                        <label for="hhVerified">१५. प्रमाणित? *</label>
+                        <select id="hhVerified" required>
+                            <option value="होइन">होइन</option>
+                            <option value="हो">हो</option>
+                            <option value="आंशिक">आंशिक</option>
+                        </select>
                     </div>
                 </div>
 
-                <div class="msg-btn-group">
+                <!-- B. INFRASTRUCTURE का सबै १२ वटै कोलम -->
+                <div id="infrastructureFieldsGrid" style="display: none; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px;">
+                    <div class="form-group">
+                        <label for="infId">१. Asset ID</label>
+                        <input type="text" id="infId" placeholder="उदाहरण: INF-0004">
+                    </div>
+                    <div class="form-group">
+                        <label for="infTole">२. टोल / Tole</label>
+                        <input type="text" id="infTole" placeholder="टोलको नाम">
+                    </div>
+                    <div class="form-group">
+                        <label for="infType">३. पूर्वाधार प्रकार</label>
+                        <select id="infType">
+                            <option value="सडक">सडक</option>
+                            <option value="पुल/कल्भर्ट">पुल/कल्भर्ट</option>
+                            <option value="खानेपानी">खानेपानी</option>
+                            <option value="सिँचाइ">सिँचाइ</option>
+                            <option value="विद्यालय">विद्यालय</option>
+                            <option value="स्वास्थ्य">स्वास्थ्य</option>
+                            <option value="विद्युत्">विद्युत्</option>
+                            <option value="सञ्चार">सञ्चार</option>
+                            <option value="सार्वजनिक भवन">सार्वजनिक भवन</option>
+                            <option value="धार्मिक/सांस्कृतिक">धार्मिक/सांस्कृतिक</option>
+                            <option value="हाटबजार">हाटबजार</option>
+                            <option value="अन्य">अन्य</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="infName">४. विवरण / नाम</label>
+                        <input type="text" id="infName" placeholder="पूर्वाधारको नाम">
+                    </div>
+                    <div class="form-group">
+                        <label for="infStatus">५. अवस्था</label>
+                        <select id="infStatus">
+                            <option value="राम्रो">राम्रो</option>
+                            <option value="सामान्य">सामान्य</option>
+                            <option value="कमजोर">कमजोर</option>
+                            <option value="निर्माणाधीन">निर्माणाधीन</option>
+                            <option value="नभएको">नभएको</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="infBeneficiary">६. लाभान्वित घरधुरी</label>
+                        <input type="number" id="infBeneficiary" min="0" placeholder="घरधुरी संख्या">
+                    </div>
+                    <div class="form-group">
+                        <label for="infProblem">७. समस्या / आवश्यकता</label>
+                        <input type="text" id="infProblem" placeholder="मुख्य समस्या">
+                    </div>
+                    <div class="form-group">
+                        <label for="infSolution">८. प्रस्तावित समाधान</label>
+                        <input type="text" id="infSolution" placeholder="समाधानको उपाय">
+                    </div>
+                    <div class="form-group">
+                        <label for="infPriority">९. प्राथमिकता</label>
+                        <select id="infPriority">
+                            <option value="उच्च">उच्च</option>
+                            <option value="मध्यम" selected>मध्यम</option>
+                            <option value="न्यून">न्यून</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="infGps">१०. GPS / स्थान</label>
+                        <input type="text" id="infGps" placeholder="स्थान वा कोअर्डिनेट">
+                    </div>
+                    <div class="form-group">
+                        <label for="infSource">११. स्रोत</label>
+                        <input type="text" id="infSource" value="देवदह वडा ८ वेब प्रणाली">
+                    </div>
+                    <div class="form-group">
+                        <label for="infVerified">१२. प्रमाणित?</label>
+                        <select id="infVerified">
+                            <option value="होइन">होइन</option>
+                            <option value="हो">हो</option>
+                            <option value="आंशिक">आंशिक</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="msg-btn-group" style="margin-top: 20px;">
                     <button type="submit" class="btn" style="background: var(--secondary);">
-                        <i class="fas fa-save"></i> डेटा सुरक्षित गर्नुहोस् (Submit)
+                        <i class="fas fa-save"></i> सबै विवरण सुरक्षित गर्नुहोस् (Submit)
                     </button>
                 </div>
                 <p id="wpSaveStatus" style="text-align: center; margin-top: 12px; font-weight: 600;"></p>
@@ -1019,7 +1160,7 @@
     <script>
         AOS.init({ duration: 900, once: true });
 
-        const WARD_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwxtB4-ROeShYHo0GnzGpOak40Ox1czeMu958W-9dyNBkUFVyp05M8R3tDqvGY4cuJCkA/exec";
+        const WARD_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyVAgpKEL_2CmvJE3lO5FSc9xKnGE4JygdPayZUX-kiQxmZOflky9oiGSEWN46H55nD-A/exec";
 
         function toNepaliDigits(str) {
             const npDigits = ['०', '१', '२', '३', '४', '५', '६', '७', '८', '९'];
@@ -1191,38 +1332,73 @@
             loadWordPressPosts();
         });
 
+        function toggleWardFormFields() {
+            const type = document.getElementById("wpSheetType").value;
+            const hhGrid = document.getElementById("householdsFieldsGrid");
+            const infGrid = document.getElementById("infrastructureFieldsGrid");
+
+            if (type === "Infrastructure") {
+                hhGrid.style.display = "none";
+                infGrid.style.display = "grid";
+                hhGrid.querySelectorAll("input, select").forEach(el => el.required = false);
+                document.getElementById("infTole").required = true;
+                document.getElementById("infName").required = true;
+            } else {
+                hhGrid.style.display = "grid";
+                infGrid.style.display = "none";
+                document.getElementById("infTole").required = false;
+                document.getElementById("infName").required = false;
+                ["hhTole", "hhHead", "hhMembers", "hhFemale", "hhMale", "hhCaste", "hhEducation", "hhOccupation", "hhWater", "hhToilet", "hhElectricity", "hhDisability", "hhSource"].forEach(id => {
+                    document.getElementById(id).required = true;
+                });
+            }
+        }
+
         async function submitWardProfileData(e) {
             e.preventDefault();
             const statusEl = document.getElementById("wpSaveStatus");
             const sheetType = document.getElementById("wpSheetType").value;
-            const tole = document.getElementById("wpTole").value.trim();
-            const nameVal = document.getElementById("wpHeadOrName").value.trim();
-            const countVal = document.getElementById("wpCount").value.trim();
-            const extraVal = document.getElementById("wpOccupationOrType").value.trim();
-            const remarksVal = document.getElementById("wpRemarks").value.trim();
 
-            const payload = sheetType === "Infrastructure"
-                ? {
+            let payload;
+            if (sheetType === "Infrastructure") {
+                payload = {
                     sheetName: "Infrastructure",
-                    tole: tole,
-                    infraType: extraVal || "अन्य",
-                    name: nameVal,
-                    status: remarksVal || "प्रविष्ट गरिएको",
-                    beneficiaryHH: countVal,
-                    source: "देवदह वडा ८ वेब प्रणाली"
-                  }
-                : {
+                    assetId: document.getElementById("infId").value.trim() || ("INF-" + Date.now()),
+                    tole: document.getElementById("infTole").value.trim(),
+                    infraType: document.getElementById("infType").value,
+                    name: document.getElementById("infName").value.trim(),
+                    status: document.getElementById("infStatus").value,
+                    beneficiaryHH: document.getElementById("infBeneficiary").value.trim(),
+                    problem: document.getElementById("infProblem").value.trim(),
+                    solution: document.getElementById("infSolution").value.trim(),
+                    priority: document.getElementById("infPriority").value,
+                    gps: document.getElementById("infGps").value.trim(),
+                    source: document.getElementById("infSource").value.trim(),
+                    verified: document.getElementById("infVerified").value
+                };
+            } else {
+                payload = {
                     sheetName: "Households",
-                    tole: tole,
-                    headName: nameVal,
-                    members: countVal,
-                    occupation: extraVal,
-                    remarks: remarksVal,
-                    source: "देवदह वडा ८ वेब प्रणाली"
-                  };
+                    householdId: document.getElementById("hhId").value.trim() || ("HH-" + Date.now()),
+                    tole: document.getElementById("hhTole").value.trim(),
+                    headName: document.getElementById("hhHead").value.trim(),
+                    members: document.getElementById("hhMembers").value.trim(),
+                    female: document.getElementById("hhFemale").value.trim(),
+                    male: document.getElementById("hhMale").value.trim(),
+                    caste: document.getElementById("hhCaste").value.trim(),
+                    education: document.getElementById("hhEducation").value.trim(),
+                    occupation: document.getElementById("hhOccupation").value.trim(),
+                    water: document.getElementById("hhWater").value,
+                    toilet: document.getElementById("hhToilet").value,
+                    electricity: document.getElementById("hhElectricity").value,
+                    disability: document.getElementById("hhDisability").value.trim(),
+                    source: document.getElementById("hhSource").value.trim(),
+                    verified: document.getElementById("hhVerified").value
+                };
+            }
 
             statusEl.style.color = "#003893";
-            statusEl.textContent = "डेटा पठाइँदैछ...";
+            statusEl.textContent = "सबै विवरण पठाइँदैछ...";
 
             try {
                 await fetch(WARD_SCRIPT_URL, {
@@ -1232,8 +1408,9 @@
                     body: JSON.stringify(payload)
                 });
                 statusEl.style.color = "#10b981";
-                statusEl.textContent = "धन्यवाद! तपाईंको डेटा सफलतापूर्वक दर्ता भयो।";
+                statusEl.textContent = "धन्यवाद! तपाईंको डेटा सफलतापूर्वक Google Sheet मा सुरक्षित भयो।";
                 document.getElementById("wardInputForm").reset();
+                toggleWardFormFields();
             } catch (err) {
                 statusEl.style.color = "#dc143c";
                 statusEl.textContent = "डेटा पठाउन समस्या भयो।";
