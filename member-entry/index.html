@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>सदस्य थप्नुहोस् | वार्ड नं. ८</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #003893;
+            --crimson: #dc143c;
+            --text-dark: #1f2937;
+            --white: #ffffff;
+            --shadow: 0 14px 36px rgba(15, 23, 42, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', 'Noto Sans Devanagari', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(180deg, #f8fafc 0%, #eef2ff 55%, #f8fafc 100%);
+            color: var(--text-dark);
+            min-height: 100vh;
+            padding-top: 16px;
+        }
+
+        .dhaka-border {
+            height: 8px;
+            width: 100%;
+            background: repeating-linear-gradient(
+                45deg,
+                #dc143c,
+                #dc143c 10px,
+                #003893 10px,
+                #003893 20px,
+                #f59e0b 20px,
+                #f59e0b 25px,
+                #ffffff 25px,
+                #ffffff 30px
+            );
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 100;
+        }
+
+        .top-bar {
+            max-width: 760px;
+            margin: 18px auto 0;
+            padding: 0 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            color: var(--primary);
+            background: var(--white);
+            padding: 9px 16px;
+            border-radius: 999px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+            border: 1px solid #dbeafe;
+        }
+
+        .back-link:hover {
+            background: #eff6ff;
+        }
+
+        .container {
+            max-width: 720px;
+            margin: 22px auto 50px;
+            padding: 0 16px;
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: 26px;
+            padding: 32px 26px;
+            box-shadow: var(--shadow);
+            border-top: 5px solid var(--primary);
+        }
+
+        .header-box {
+            text-align: center;
+            margin-bottom: 26px;
+        }
+
+        .header-box h1 {
+            font-size: 1.85rem;
+            font-weight: 800;
+            background: linear-gradient(to right, var(--primary), var(--crimson));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 8px;
+        }
+
+        .underline {
+            width: 64px;
+            height: 4px;
+            background: linear-gradient(to right, var(--crimson), var(--primary));
+            margin: 10px auto;
+            border-radius: 10px;
+        }
+
+        .header-box p {
+            color: #64748b;
+            font-size: 0.92rem;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 14px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 6px;
+            color: var(--text-dark);
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            outline: none;
+            background: #ffffff;
+            transition: 0.25s;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(0, 56, 147, 0.12);
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 14px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            background: linear-gradient(135deg, var(--primary), #1d4ed8);
+            color: #ffffff;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            box-shadow: 0 6px 16px rgba(0, 56, 147, 0.22);
+        }
+
+        .btn-secondary {
+            background: #475569;
+            box-shadow: none;
+        }
+
+        #rspW8_statusMsg {
+            display: none;
+            margin-top: 16px;
+            padding: 12px;
+            border-radius: 12px;
+            font-weight: 600;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="dhaka-border"></div>
+
+    <div class="top-bar">
+        <a href="https://www.santoshkafle.com.np/" class="back-link">
+            <i class="fas fa-arrow-left"></i> मुख्य वेबसाइटमा फर्कनुहोस्
+        </a>
+    </div>
+
+    <div class="container">
+        <div class="card">
+            <div class="header-box">
+                <h1><i class="fas fa-user-plus"></i> सदस्य थप्नुहोस् — वार्ड नं. ८</h1>
+                <div class="underline"></div>
+                <p>सदस्यता विवरण दर्ता फारम | भरिएको डेटा सिधै Google Sheet मा दर्ता हुन्छ।</p>
+            </div>
+
+            <form id="rspW8_memberForm">
+                <div class="form-group">
+                    <label for="rspW8_fullName">सदस्यको पूरा नाम *</label>
+                    <input type="text" id="rspW8_fullName" placeholder="उदाहरण: राम बहादुर थापा" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="rspW8_phone">फोन नम्बर *</label>
+                        <input type="tel" id="rspW8_phone" placeholder="98XXXXXXXX" pattern="[0-9]{10}" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="rspW8_memberId">सदस्यता नम्बर</label>
+                        <input type="text" id="rspW8_memberId" placeholder="उदाहरण: RSP-W8-016">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="rspW8_memberType">सदस्यता प्रकार *</label>
+                        <select id="rspW8_memberType" required>
+                            <option value="">-- छान्नुहोस् --</option>
+                            <option value="सक्रिय सदस्य (Active)">सक्रिय सदस्य (Active)</option>
+                            <option value="साधारण सदस्य (General)">साधारण सदस्य (General)</option>
+                            <option value="संस्थापक सदस्य (Founding)">संस्थापक सदस्य (Founding)</option>
+                            <option value="आजीवन सदस्य (Lifetime)">आजीवन सदस्य (Lifetime)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="rspW8_tole">टोल (२० टोल सूची) *</label>
+                        <select id="rspW8_tole" required>
+                            <option value="">टोल सूची लोड हुँदैछ...</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="rspW8_position">पद *</label>
+                    <select id="rspW8_position" required>
+                        <option value="">-- छान्नुहोस् --</option>
+                        <option value="वार्ड सभापति">वार्ड सभापति</option>
+                        <option value="उप-सभापति">उप-सभापति</option>
+                        <option value="सचिव">सचिव</option>
+                        <option value="सह-सचिव">सह-सचिव</option>
+                        <option value="कोषाध्यक्ष">कोषाध्यक्ष</option>
+                        <option value="वार्ड सदस्य">वार्ड सदस्य</option>
+                        <option value="टोल संयोजक">टोल संयोजक</option>
+                        <option value="साधारण सदस्य">साधारण सदस्य</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="rspW8_remarks">अन्य विवरण / कैफियत</label>
+                    <textarea id="rspW8_remarks" rows="2" placeholder="थप विवरण भए लेख्नुहोस्..."></textarea>
+                </div>
+
+                <div class="btn-group">
+                    <button type="submit" id="rspW8_submitBtn" class="btn">
+                        <i class="fas fa-paper-plane"></i> विवरण दर्ता गर्नुहोस्
+                    </button>
+                    <a href="https://www.santoshkafle.com.np/" class="btn btn-secondary">
+                        <i class="fas fa-home"></i> Home
+                    </a>
+                </div>
+
+                <div id="rspW8_statusMsg"></div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+    (function () {
+        const RSP_W8_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw37P8mGvWjmVu70Tq0yOGOHzYCrJqOMoCZUHSfwNkkupjoL5aH1TqqrX9xrohixyRo/exec";
+
+        const rspW8_fallbackToles = [
+            "टोल - १ (पूर्व टोल)", "टोल - २ (पश्चिम टोल)", "टोल - ३ (उत्तर टोल)",
+            "टोल - ४ (दक्षिण टोल)", "टोल - ५ (मध्य टोल)", "टोल - ६ (नयाँ बस्ती)",
+            "टोल - ७", "टोल - ८", "टोल - ९", "टोल - १०",
+            "टोल - ११", "टोल - १२", "टोल - १३", "टोल - १४",
+            "टोल - १५", "टोल - १६", "टोल - १७", "टोल - १८",
+            "टोल - १९", "टोल - २०"
+        ];
+
+        function rspW8_renderToles(list) {
+            const sel = document.getElementById("rspW8_tole");
+            if (!sel) return;
+            sel.innerHTML = '<option value="">-- टोल छान्नुहोस् --</option>';
+            list.forEach(function (t) {
+                const opt = document.createElement("option");
+                opt.value = t;
+                opt.textContent = t;
+                sel.appendChild(opt);
+            });
+        }
+
+        async function rspW8_loadToles() {
+            try {
+                const res = await fetch(RSP_W8_SCRIPT_URL);
+                const data = await res.json();
+                if (data.status === "success" && Array.isArray(data.toles) && data.toles.length > 0) {
+                    rspW8_renderToles(data.toles);
+                } else {
+                    rspW8_renderToles(rspW8_fallbackToles);
+                }
+            } catch (e) {
+                rspW8_renderToles(rspW8_fallbackToles);
+            }
+        }
+
+        rspW8_loadToles();
+
+        const form = document.getElementById("rspW8_memberForm");
+        if (form) {
+            form.addEventListener("submit", async function (e) {
+                e.preventDefault();
+                const btn = document.getElementById("rspW8_submitBtn");
+                const msg = document.getElementById("rspW8_statusMsg");
+
+                btn.disabled = true;
+                btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> दर्ता हुँदैछ...';
+                msg.style.display = "none";
+
+                const payload = {
+                    action: "addMember",
+                    fullName: document.getElementById("rspW8_fullName").value.trim(),
+                    phone: document.getElementById("rspW8_phone").value.trim(),
+                    memberId: document.getElementById("rspW8_memberId").value.trim(),
+                    memberType: document.getElementById("rspW8_memberType").value,
+                    tole: document.getElementById("rspW8_tole").value,
+                    position: document.getElementById("rspW8_position").value,
+                    remarks: document.getElementById("rspW8_remarks").value.trim()
+                };
+
+                try {
+                    const res = await fetch(RSP_W8_SCRIPT_URL, {
+                        method: "POST",
+                        body: JSON.stringify(payload)
+                    });
+                    const result = await res.json();
+
+                    if (result.status === "success") {
+                        msg.style.background = "#dcfce7";
+                        msg.style.color = "#166534";
+                        msg.style.border = "1px solid #86efac";
+                        msg.textContent = "✓ " + result.message;
+                        form.reset();
+                    } else {
+                        msg.style.background = "#fee2e2";
+                        msg.style.color = "#991b1b";
+                        msg.style.border = "1px solid #fca5a5";
+                        msg.textContent = "त्रुटि: " + result.message;
+                    }
+                } catch (err) {
+                    msg.style.background = "#fee2e2";
+                    msg.style.color = "#991b1b";
+                    msg.style.border = "1px solid #fca5a5";
+                    msg.textContent = "सर्भर जडानमा समस्या आयो। पुनः प्रयास गर्नुहोस्।";
+                } finally {
+                    msg.style.display = "block";
+                    btn.disabled = false;
+                    btn.innerHTML = '<i class="fas fa-paper-plane"></i> विवरण दर्ता गर्नुहोस्';
+                }
+            });
+        }
+    })();
+    </script>
+</body>
+</html>
