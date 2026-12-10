@@ -297,7 +297,7 @@
                         </select>
                     </div>
                     <div class="form-group">
-                        <label for="rspW8_tole">टोल (२० टोल सूची) *</label>
+                        <label for="rspW8_tole">टोल (टोल सूची) *</label>
                         <select id="rspW8_tole" required>
                             <option value="">टोल सूची लोड हुँदैछ...</option>
                         </select>
@@ -359,15 +359,11 @@
 
     <script>
     (function () {
-        const RSP_W8_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwOcmhZ1ADtZjPY7pyvCyfXfkRZi1NrQH2ICqm-UbZ9ukRAw9QumviSjH7TNXa7kEAyQw/exec";
+        const RSP_W8_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxiHpPoalc3T7AOvjYdfYb23p5dvCV5R-BfK8Xiz4kEh5_BYdJaz4zL5jkby4V_U_1Y1A/exec";
 
         const rspW8_fallbackToles = [
             "टोल - १ (पूर्व टोल)", "टोल - २ (पश्चिम टोल)", "टोल - ३ (उत्तर टोल)",
-            "टोल - ४ (दक्षिण टोल)", "टोल - ५ (मध्य टोल)", "टोल - ६ (नयाँ बस्ती)",
-            "टोल - ७", "टोल - ८", "टोल - ९", "टोल - १०",
-            "टोल - ११", "टोल - १२", "टोल - १३", "टोल - १४",
-            "टोल - १५", "टोल - १६", "टोल - १७", "टोल - १८",
-            "टोल - १९", "टोल - २०"
+            "टोल - ४ (दक्षिण टोल)", "टोल - ५ (मध्य टोल)", "टोल - ६ (नयाँ बस्ती)"
         ];
 
         function rspW8_renderToles(list) {
@@ -492,16 +488,16 @@
                         } else {
                             const headers = Array.isArray(data.headers) && data.headers.length > 0
                                 ? data.headers
-                                : ["Timestamp", "Full Name", "Phone", "Member ID", "Member Type", "Tole", "Position", "Remarks"];
+                                : ["क्र.सं.", "सदस्यको पूरा नाम", "फोन नम्बर", "सदस्यता नम्बर", "सदस्यता प्रकार", "टोल", "पद", "अन्य विवरण / कैफियत"];
 
-                            let html = "<table><thead><tr><th>क्र.सं.</th>";
+                            let html = "<table><thead><tr>";
                             headers.forEach(function (h) {
                                 html += "<th>" + escapeHtml(h) + "</th>";
                             });
                             html += "</tr></thead><tbody>";
 
-                            data.members.forEach(function (row, idx) {
-                                html += "<tr><td>" + (idx + 1) + "</td>";
+                            data.members.forEach(function (row) {
+                                html += "<tr>";
                                 row.forEach(function (cell) {
                                     html += "<td>" + escapeHtml(cell) + "</td>";
                                 });
