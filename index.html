@@ -706,6 +706,8 @@
             <li><a onclick="openTab('projects')" id="tab-projects">Projects</a></li>
             <li><a onclick="openTab('articles')" id="tab-articles">Articles (Articles)</a></li>
             <li><a onclick="openTab('ward')" id="tab-ward">वडा प्रोफाइल (Ward 8)</a></li>
+            <li><a onclick="openTab('rsp-member-entry')" id="tab-rsp-member-entry">
+                <i class="fas fa-user-plus"></i> सदस्य थप्नुहोस्</a></li>
             <li><a onclick="openTab('support')" id="tab-support">Support</a></li>
             <li><a onclick="openTab('contact')" id="tab-contact">Contact</a></li>
             <li><a onclick="openTab('all')" id="tab-all">सबै (All)</a></li>
@@ -896,6 +898,89 @@
                         <option value="Infrastructure">पूर्वाधार विवरण (Infrastructure - १२ कोलम)</option>
                     </select>
                 </div>
+                <!-- रास्वपा वार्ड नं. ८ सदस्यता डेटा इन्ट्री ट्याब -->
+<section id="rsp-member-entry" class="tab-section hidden-tab" style="background: #ffffff; text-align: left;">
+    <div class="section-title" data-aos="fade-up">
+        <h2>रास्वपा वार्ड नं. ८ — सदस्य थप्नुहोस्</h2>
+        <div class="underline"></div>
+        <p style="color: #64748b; max-width: 720px; margin: 0 auto;">
+            सदस्यता विवरण दर्ता फारम | गोपनीयता सुरक्षित: भरिएको डेटा सिधै अभिलेखमा जान्छ।
+        </p>
+    </div>
+
+    <div class="message-box-card" style="max-width: 680px; margin: 0 auto;">
+        <h3><i class="fas fa-id-card"></i> नयाँ सदस्यता विवरण इन्ट्री</h3>
+        <p class="sub">तारा (*) चिह्न भएका महलहरू अनिवार्य भर्नुहोस्।</p>
+
+        <form id="rspW8_memberForm">
+            <div class="form-group">
+                <label for="rspW8_fullName">सदस्यको पूरा नाम *</label>
+                <input type="text" id="rspW8_fullName" placeholder="उदाहरण: राम बहादुर थापा" required>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px;">
+                <div class="form-group">
+                    <label for="rspW8_phone">फोन नम्बर *</label>
+                    <input type="tel" id="rspW8_phone" placeholder="98XXXXXXXX" pattern="[0-9]{10}" required>
+                </div>
+                <div class="form-group">
+                    <label for="rspW8_memberId">सदस्यता नम्बर</label>
+                    <input type="text" id="rspW8_memberId" placeholder="उदाहरण: RSP-W8-016">
+                </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px;">
+                <div class="form-group">
+                    <label for="rspW8_memberType">सदस्यता प्रकार *</label>
+                    <select id="rspW8_memberType" required>
+                        <option value="">-- छान्नुहोस् --</option>
+                        <option value="सक्रिय सदस्य (Active)">सक्रिय सदस्य (Active)</option>
+                        <option value="साधारण सदस्य (General)">साधारण सदस्य (General)</option>
+                        <option value="संस्थापक सदस्य (Founding)">संस्थापक सदस्य (Founding)</option>
+                        <option value="आजीवन सदस्य (Lifetime)">आजीवन सदस्य (Lifetime)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="rspW8_tole">टोल (२० टोल सूची) *</label>
+                    <select id="rspW8_tole" required>
+                        <option value="">टोल सूची लोड हुँदैछ...</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="rspW8_position">पद *</label>
+                <select id="rspW8_position" required>
+                    <option value="">-- छान्नुहोस् --</option>
+                    <option value="वार्ड सभापति">वार्ड सभापति</option>
+                    <option value="उप-सभापति">उप-सभापति</option>
+                    <option value="सचिव">सचिव</option>
+                    <option value="सह-सचिव">सह-सचिव</option>
+                    <option value="कोषाध्यक्ष">कोषाध्यक्ष</option>
+                    <option value="वार्ड सदस्य">वार्ड सदस्य</option>
+                    <option value="टोल संयोजक">टोल संयोजक</option>
+                    <option value="साधारण सदस्य">साधारण सदस्य</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="rspW8_remarks">अन्य विवरण / कैफियत</label>
+                <textarea id="rspW8_remarks" rows="2" placeholder="थप विवरण भए लेख्नुहोस्..."></textarea>
+            </div>
+
+            <div class="msg-btn-group">
+                <button type="submit" id="rspW8_submitBtn" class="btn">
+                    <i class="fas fa-paper-plane"></i> विवरण दर्ता गर्नुहोस्
+                </button>
+                <button type="button" onclick="openTab('home')" class="btn" style="background: #475569;">
+                    <i class="fas fa-home"></i> Home मा फर्कनुहोस्
+                </button>
+            </div>
+
+            <div id="rspW8_statusMsg" style="display: none; margin-top: 16px; padding: 12px; border-radius: 12px; font-weight: 600; text-align: center;"></div>
+        </form>
+    </div>
+</section>
 
                 <!-- A. HOUSEHOLDS का सबै १५ वटै कोलम -->
                 <div id="householdsFieldsGrid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px;">
@@ -1623,6 +1708,113 @@
                 appendAiMessage(getAiAutoReply(text), 'bot');
             }, 450);
         }
+        <script>
+(function () {
+    const RSP_W8_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw37P8mGvWjmVu70Tq0yOGOHzYCrJqOMoCZUHSfwNkkupjoL5aH1TqqrX9xrohixyRo/exec";
+    let rspW8_tolesLoaded = false;
+
+    const rspW8_fallbackToles = [
+        "टोल - १ (पूर्व टोल)", "टोल - २ (पश्चिम टोल)", "टोल - ३ (उत्तर टोल)",
+        "टोल - ४ (दक्षिण टोल)", "टोल - ५ (मध्य टोल)", "टोल - ६ (नयाँ बस्ती)",
+        "टोल - ७", "टोल - ८", "टोल - ९", "टोल - १०",
+        "टोल - ११", "टोल - १२", "टोल - १३", "टोल - १४",
+        "टोल - १५", "टोल - १६", "टोल - १७", "टोल - १८",
+        "टोल - १९", "टोल - २०"
+    ];
+
+    function rspW8_renderToles(list) {
+        const sel = document.getElementById("rspW8_tole");
+        if (!sel) return;
+        sel.innerHTML = '<option value="">-- टोल छान्नुहोस् --</option>';
+        list.forEach(function (t) {
+            const opt = document.createElement("option");
+            opt.value = t;
+            opt.textContent = t;
+            sel.appendChild(opt);
+        });
+    }
+
+    async function rspW8_loadTolesOnce() {
+        if (rspW8_tolesLoaded) return;
+        rspW8_tolesLoaded = true;
+        try {
+            const res = await fetch(RSP_W8_SCRIPT_URL);
+            const data = await res.json();
+            if (data.status === "success" && Array.isArray(data.toles) && data.toles.length > 0) {
+                rspW8_renderToles(data.toles);
+            } else {
+                rspW8_renderToles(rspW8_fallbackToles);
+            }
+        } catch (e) {
+            rspW8_renderToles(rspW8_fallbackToles);
+        }
+    }
+
+    const prevOpenTab = window.openTab;
+    window.openTab = function (tabName) {
+        if (typeof prevOpenTab === "function") {
+            prevOpenTab(tabName);
+        }
+        if (tabName === "rsp-member-entry" || tabName === "all") {
+            rspW8_loadTolesOnce();
+        }
+    };
+
+    const form = document.getElementById("rspW8_memberForm");
+    if (form) {
+        form.addEventListener("submit", async function (e) {
+            e.preventDefault();
+            const btn = document.getElementById("rspW8_submitBtn");
+            const msg = document.getElementById("rspW8_statusMsg");
+
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> दर्ता हुँदैछ...';
+            msg.style.display = "none";
+
+            const payload = {
+                action: "addMember",
+                fullName: document.getElementById("rspW8_fullName").value.trim(),
+                phone: document.getElementById("rspW8_phone").value.trim(),
+                memberId: document.getElementById("rspW8_memberId").value.trim(),
+                memberType: document.getElementById("rspW8_memberType").value,
+                tole: document.getElementById("rspW8_tole").value,
+                position: document.getElementById("rspW8_position").value,
+                remarks: document.getElementById("rspW8_remarks").value.trim()
+            };
+
+            try {
+                const res = await fetch(RSP_W8_SCRIPT_URL, {
+                    method: "POST",
+                    body: JSON.stringify(payload)
+                });
+                const result = await res.json();
+
+                if (result.status === "success") {
+                    msg.style.background = "#dcfce7";
+                    msg.style.color = "#166534";
+                    msg.style.border = "1px solid #86efac";
+                    msg.textContent = "✓ " + result.message;
+                    form.reset();
+                } else {
+                    msg.style.background = "#fee2e2";
+                    msg.style.color = "#991b1b";
+                    msg.style.border = "1px solid #fca5a5";
+                    msg.textContent = "त्रुटि: " + result.message;
+                }
+            } catch (err) {
+                msg.style.background = "#fee2e2";
+                msg.style.color = "#991b1b";
+                msg.style.border = "1px solid #fca5a5";
+                msg.textContent = "सर्भर जडानमा समस्या आयो। पुनः प्रयास गर्नुहोस्।";
+            } finally {
+                msg.style.display = "block";
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fas fa-paper-plane"></i> विवरण दर्ता गर्नुहोस्';
+            }
+        });
+    }
+})();
+</script>
     </script>
 </body>
 </html>
