@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>सदस्य थप्नुहोस् | वार्ड नं. ८</title>
+    <title>सदस्य थप्नुहोस् र डेटा हेर्नुहोस् | वार्ड नं. ८</title>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
@@ -50,7 +50,7 @@
         }
 
         .top-bar {
-            max-width: 760px;
+            max-width: 960px;
             margin: 18px auto 0;
             padding: 0 16px;
             display: flex;
@@ -80,9 +80,12 @@
         }
 
         .container {
-            max-width: 720px;
-            margin: 22px auto 50px;
+            max-width: 960px;
+            margin: 22px auto 60px;
             padding: 0 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
         }
 
         .card {
@@ -93,13 +96,18 @@
             border-top: 5px solid var(--primary);
         }
 
-        .header-box {
-            text-align: center;
-            margin-bottom: 26px;
+        .card.view-card {
+            border-top-color: var(--crimson);
         }
 
-        .header-box h1 {
-            font-size: 1.85rem;
+        .header-box {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .header-box h1,
+        .header-box h2 {
+            font-size: 1.75rem;
             font-weight: 800;
             background: linear-gradient(to right, var(--primary), var(--crimson));
             -webkit-background-clip: text;
@@ -167,7 +175,7 @@
         }
 
         .btn {
-            padding: 12px 24px;
+            padding: 12px 22px;
             background: linear-gradient(135deg, var(--primary), #1d4ed8);
             color: #ffffff;
             border: none;
@@ -182,18 +190,63 @@
             box-shadow: 0 6px 16px rgba(0, 56, 147, 0.22);
         }
 
+        .btn-crimson {
+            background: linear-gradient(135deg, var(--crimson), #be123c);
+            box-shadow: 0 6px 16px rgba(220, 20, 60, 0.22);
+        }
+
         .btn-secondary {
             background: #475569;
             box-shadow: none;
         }
 
-        #rspW8_statusMsg {
+        .status-box {
             display: none;
             margin-top: 16px;
             padding: 12px;
             border-radius: 12px;
             font-weight: 600;
             text-align: center;
+        }
+
+        .pass-bar {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            max-width: 520px;
+            margin: 0 auto 18px;
+        }
+
+        .pass-bar input {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+            margin-top: 16px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.88rem;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 9px 10px;
+            text-align: left;
+        }
+
+        th {
+            background: #eff6ff;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        tr:nth-child(even) td {
+            background: #f8fafc;
         }
     </style>
 </head>
@@ -207,6 +260,7 @@
     </div>
 
     <div class="container">
+        <!-- १. नयाँ सदस्य दर्ता फारम -->
         <div class="card">
             <div class="header-box">
                 <h1><i class="fas fa-user-plus"></i> सदस्य थप्नुहोस् — वार्ड नं. ८</h1>
@@ -279,8 +333,27 @@
                     </a>
                 </div>
 
-                <div id="rspW8_statusMsg"></div>
+                <div id="rspW8_statusMsg" class="status-box"></div>
             </form>
+        </div>
+
+        <!-- २. पासवर्ड राखेर दर्ता डेटा हेर्ने खण्ड -->
+        <div class="card view-card">
+            <div class="header-box">
+                <h2><i class="fas fa-lock"></i> दर्ता सदस्य डेटा हेर्नुहोस् (पासवर्ड आवश्यक)</h2>
+                <div class="underline"></div>
+                <p>अभिलेख हेर्न अधिकृत पासवर्ड प्रविष्ट गर्नुहोस्।</p>
+            </div>
+
+            <form id="rspW8_viewForm" class="pass-bar">
+                <input type="password" id="rspW8_viewPass" placeholder="पासवर्ड राख्नुहोस्..." required>
+                <button type="submit" id="rspW8_viewBtn" class="btn btn-crimson">
+                    <i class="fas fa-table"></i> डेटा हेर्नुहोस्
+                </button>
+            </form>
+
+            <div id="rspW8_viewStatus" class="status-box"></div>
+            <div id="rspW8_tableContainer" class="table-wrap" style="display:none;"></div>
         </div>
     </div>
 
@@ -375,6 +448,86 @@
                     msg.style.display = "block";
                     btn.disabled = false;
                     btn.innerHTML = '<i class="fas fa-paper-plane"></i> विवरण दर्ता गर्नुहोस्';
+                }
+            });
+        }
+
+        function escapeHtml(val) {
+            return String(val === undefined || val === null ? "" : val)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+        }
+
+        const viewForm = document.getElementById("rspW8_viewForm");
+        if (viewForm) {
+            viewForm.addEventListener("submit", async function (e) {
+                e.preventDefault();
+                const passInput = document.getElementById("rspW8_viewPass");
+                const viewBtn = document.getElementById("rspW8_viewBtn");
+                const viewStatus = document.getElementById("rspW8_viewStatus");
+                const tableContainer = document.getElementById("rspW8_tableContainer");
+
+                const passVal = passInput.value.trim();
+                if (!passVal) return;
+
+                viewBtn.disabled = true;
+                viewBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> जाँच हुँदैछ...';
+                viewStatus.style.display = "none";
+                tableContainer.style.display = "none";
+
+                try {
+                    const queryUrl = RSP_W8_SCRIPT_URL + "?action=getMembers&pass=" + encodeURIComponent(passVal);
+                    const res = await fetch(queryUrl);
+                    const data = await res.json();
+
+                    if (data.status === "success" && Array.isArray(data.members)) {
+                        if (data.members.length === 0) {
+                            viewStatus.style.background = "#fef9c3";
+                            viewStatus.style.color = "#854d0e";
+                            viewStatus.style.border = "1px solid #fde047";
+                            viewStatus.textContent = "अहिलेसम्म कुनै सदस्य डेटा दर्ता भएको छैन।";
+                            viewStatus.style.display = "block";
+                        } else {
+                            const headers = Array.isArray(data.headers) && data.headers.length > 0
+                                ? data.headers
+                                : ["Timestamp", "Full Name", "Phone", "Member ID", "Member Type", "Tole", "Position", "Remarks"];
+
+                            let html = "<table><thead><tr><th>क्र.सं.</th>";
+                            headers.forEach(function (h) {
+                                html += "<th>" + escapeHtml(h) + "</th>";
+                            });
+                            html += "</tr></thead><tbody>";
+
+                            data.members.forEach(function (row, idx) {
+                                html += "<tr><td>" + (idx + 1) + "</td>";
+                                row.forEach(function (cell) {
+                                    html += "<td>" + escapeHtml(cell) + "</td>";
+                                });
+                                html += "</tr>";
+                            });
+
+                            html += "</tbody></table>";
+                            tableContainer.innerHTML = html;
+                            tableContainer.style.display = "block";
+                        }
+                    } else {
+                        viewStatus.style.background = "#fee2e2";
+                        viewStatus.style.color = "#991b1b";
+                        viewStatus.style.border = "1px solid #fca5a5";
+                        viewStatus.textContent = data.message || "पासवर्ड मिलेन वा डेटा लोड हुन सकेन।";
+                        viewStatus.style.display = "block";
+                    }
+                } catch (err) {
+                    viewStatus.style.background = "#fee2e2";
+                    viewStatus.style.color = "#991b1b";
+                    viewStatus.style.border = "1px solid #fca5a5";
+                    viewStatus.textContent = "सर्भर जडानमा समस्या आयो। पुनः प्रयास गर्नुहोस्।";
+                    viewStatus.style.display = "block";
+                } finally {
+                    viewBtn.disabled = false;
+                    viewBtn.innerHTML = '<i class="fas fa-table"></i> डेटा हेर्नुहोस्';
                 }
             });
         }
