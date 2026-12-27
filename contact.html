@@ -34,7 +34,7 @@
 document.getElementById('contact-form').addEventListener('submit',event=>{
  event.preventDefault();
  const data=new FormData(event.currentTarget);
- const message=['Website contact enquiry', 'Name: '+data.get('name'), 'Email: '+(data.get('email')||'Not provided'), 'Subject: '+data.get('topic'), 'Message: '+data.get('message')].join('\\n');
+ const message=['Website contact enquiry', 'Name: '+data.get('name'), 'Email: '+(data.get('email')||'Not provided'), 'Subject: '+data.get('topic'), 'Message: '+data.get('message')].join('\n');
  const url='https://wa.me/9779749835484?text='+encodeURIComponent(message);
  window.open(url,'_blank','noopener');
  document.getElementById('contact-status').textContent='WhatsApp opened. Please review and press Send there.';
