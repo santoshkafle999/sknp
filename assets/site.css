@@ -49,3 +49,11 @@
 .contact-form input,.contact-form textarea{width:100%;border:1px solid #dce3dc;border-radius:7px;padding:12px;font:inherit}
 .contact-form textarea{min-height:145px;resize:vertical}
 @media(max-width:650px){.contact-grid{grid-template-columns:1fr}.shared-site-footer .foot-right{min-width:0;width:100%}.shared-site-footer .footlinks{gap:10px 13px}}
+
+/* Matching social icon treatment on contact page and shared footer */
+.social-links a.social-icon{width:39px;height:39px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;color:#fff;font-size:16px;font-weight:800;border:1px solid transparent}
+.social-links a.social-icon.facebook{background:#1877f2;border-color:#1877f2}
+.social-links a.social-icon.youtube{background:#e62117;border-color:#e62117}
+.social-links a.social-icon.tiktok{background:#111;border-color:#555}
+.social-links a.social-icon.instagram{background:linear-gradient(135deg,#7544c8,#e83e74,#f6a43a);border-color:#e83e74}
+.social-links a.social-icon:hover{transform:translateY(-3px)}
