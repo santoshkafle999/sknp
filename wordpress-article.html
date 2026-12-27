@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Read the full article by Santosh Kafle (Spandan)."><meta name="theme-color" content="#102b24">
+<title>Article | Santosh Kafle</title><link rel="stylesheet" href="assets/site.css"></head>
+<body>
+<div class="topbar"><div class="wrap"><span>🇳🇵 Nepal · Nepal Time <b data-nepal-time>--:--:--</b></span><span class="right">Official website of Santosh Kafle · Spandan</span></div></div>
+<header><div class="wrap nav"><a class="brand" href="index.html"><span class="mark">SK</span><span><strong>SANTOSH KAFLE</strong><small>SPANDAN · OFFICIAL WEBSITE</small></span></a><button class="menu" aria-label="Open navigation">☰</button><nav class="navlinks"><a href="index.html">Home</a><a href="about.html">About</a><a class="active" href="articles.html">Articles</a><a href="tourism.html">Tourism</a><a href="homestay.html">Homestays</a><a href="donate.html">Support</a><a href="ward-profile.html">Ward Profile</a><a href="gallery.html">Gallery</a><a class="cta" href="contact.html">Contact</a></nav></div></header>
+<main><section class="page-hero"><div class="wrap"><div class="eyebrow">FROM THE WORDPRESS ARCHIVE</div><h1 id="post-title">Loading article…</h1><p id="post-meta">Retrieving the original article.</p></div></section>
+<section class="section"><div class="wrap"><div id="post-content" class="article-content"><div class="status">Loading the full article…</div></div><div class="article-tools" style="margin-top:35px"><a class="btn gold" href="articles.html">← Back to all articles</a><a id="original-link" class="more" href="https://kaflesantosh.wordpress.com/" target="_blank" rel="noopener noreferrer">View original WordPress post ↗</a></div></div></section></main>
+<footer></footer>
+<script>
+(async()=>{
+ const params=new URLSearchParams(location.search),id=params.get('id');
+ const title=document.getElementById('post-title'),meta=document.getElementById('post-meta'),content=document.getElementById('post-content'),original=document.getElementById('original-link');
+ if(!id||! /^\d+$/.test(id)){title.textContent='Article not found';meta.textContent='No WordPress article ID was supplied.';content.textContent='Return to the Articles page and choose a story.';return;}
+ try{
+  const response=await fetch('https://public-api.wordpress.com/rest/v1.1/sites/kaflesantosh.wordpress.com/posts/'+encodeURIComponent(id));
+  if(!response.ok)throw new Error('Post unavailable');
+  const post=await response.json();
+  title.textContent=post.title||'Untitled';
+  meta.textContent=new Date(post.date).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})+' · '+(post.author&&post.author.name?post.author.name:'Santosh Kafle');
+  original.href=post.URL||'https://kaflesantosh.wordpress.com/';
+  const parsed=new DOMParser().parseFromString(post.content||'','text/html');
+  parsed.querySelectorAll('script,style,form,object,embed').forEach(el=>el.remove());
+  parsed.querySelectorAll('*').forEach(el=>{
+   [...el.attributes].forEach(attr=>{
+    if(/^on/i.test(attr.name))el.removeAttribute(attr.name);
+    if((attr.name==='href'||attr.name==='src')&&/^\s*javascript:/i.test(attr.value))el.removeAttribute(attr.name);
+   });
+  });
+  parsed.querySelectorAll('iframe').forEach(frame=>{
+   const src=frame.getAttribute('src')||'';
+   if(!/(youtube\.com|youtu\.be|vimeo\.com|videopress\.com)/i.test(src))frame.remove();
+   else{frame.setAttribute('loading','lazy');frame.setAttribute('allowfullscreen','');}
+  });
+  content.innerHTML=parsed.body.innerHTML||'<p>The article has no readable text content.</p>';
+  document.title=(post.title||'Article')+' | Santosh Kafle';
+ }catch(error){title.textContent='Article temporarily unavailable';meta.textContent='WordPress could not return this post.';content.innerHTML='<div class="status">Please try again later or read it at <a class="more" href="https://kaflesantosh.wordpress.com/" target="_blank" rel="noopener">the original WordPress archive ↗</a>.</div>';}
+})();
+</script><script src="assets/site.js"></script></body></html>
