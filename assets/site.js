@@ -1,1 +1,61 @@
-document.addEventListener('DOMContentLoaded',()=>{document.querySelectorAll('[data-year]').forEach(x=>x.textContent=new Date().getFullYear());const m=document.querySelector('.menu'),n=document.querySelector('.navlinks');if(m&&n){m.setAttribute('aria-expanded','false');m.setAttribute('aria-label','Open navigation');m.addEventListener('click',()=>{const open=n.classList.toggle('open');m.setAttribute('aria-expanded',String(open));m.setAttribute('aria-label',open?'Close navigation':'Open navigation');m.textContent=open?'✕':'☰'});n.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{n.classList.remove('open');m.setAttribute('aria-expanded','false');m.setAttribute('aria-label','Open navigation');m.textContent='☰'}));document.addEventListener('keydown',e=>{if(e.key==='Escape'){n.classList.remove('open');m.setAttribute('aria-expanded','false');m.setAttribute('aria-label','Open navigation');m.textContent='☰'}});}const c=document.querySelectorAll('[data-nepal-time]');const tick=()=>c.forEach(x=>x.textContent=new Intl.DateTimeFormat('ne-NP',{timeZone:'Asia/Kathmandu',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true}).format(new Date()));tick();setInterval(tick,1000)});
+document.addEventListener('DOMContentLoaded',()=>{
+  document.querySelectorAll('[data-year]').forEach(x=>x.textContent=new Date().getFullYear());
+
+  const social=[
+    {name:'Facebook',href:'https://facebook.com/spandan1990',mark:'f',className:'facebook'},
+    {name:'YouTube',href:'https://youtube.com/santoshkafle',mark:'▶',className:'youtube'},
+    {name:'TikTok',href:'https://tiktok.com/@spandanoffcial',mark:'♪',className:'tiktok'},
+    {name:'Instagram',href:'https://instagram.com/santooshkafle',mark:'◎',className:'instagram'}
+  ];
+  const links=[
+    ['Home','index.html'],['About','about.html'],['Articles','articles.html'],
+    ['Tourism','tourism.html'],['Homestays','homestay.html'],['Support','donate.html'],
+    ['Ward Profile','ward-profile.html'],['Gallery','gallery.html'],['AI Assistant','assistant.html'],
+    ['Contact','contact.html']
+  ];
+  document.querySelectorAll('footer').forEach(footer=>{
+    footer.classList.add('shared-site-footer');
+    footer.innerHTML=`
+      <div class="wrap">
+        <div class="foot">
+          <div class="foot-brand">
+            <strong>SANTOSH KAFLE <span style="color:#e6c27a">/ SPANDAN</span></strong>
+            <p>Stories from Nepal — rural communities, culture, literature, journeys and the people behind every place.</p>
+          </div>
+          <div class="foot-right">
+            <nav class="footlinks" aria-label="Footer navigation">${links.map(([label,url])=>`<a href="${url}">${label}</a>`).join('')}</nav>
+            <div class="social-links" aria-label="Social media">${social.map(s=>`<a class="social-icon ${s.className}" href="${s.href}" target="_blank" rel="noopener noreferrer" aria-label="${s.name}" title="${s.name}"><span aria-hidden="true">${s.mark}</span></a>`).join('')}</div>
+          </div>
+        </div>
+        <div class="copyright">
+          <span>© ${new Date().getFullYear()} Santosh Kafle. All rights reserved.</span>
+          <span><a href="https://kaflesantosh.wordpress.com/" target="_blank" rel="noopener">Original WordPress archive</a></span>
+        </div>
+      </div>`;
+  });
+
+  const menu=document.querySelector('.menu'),nav=document.querySelector('.navlinks');
+  if(menu&&nav){
+    menu.setAttribute('aria-expanded','false');
+    menu.setAttribute('aria-label','Open navigation');
+    menu.addEventListener('click',()=>{
+      const open=nav.classList.toggle('open');
+      menu.setAttribute('aria-expanded',String(open));
+      menu.setAttribute('aria-label',open?'Close navigation':'Open navigation');
+      menu.textContent=open?'✕':'☰';
+    });
+    nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
+      nav.classList.remove('open');menu.setAttribute('aria-expanded','false');
+      menu.setAttribute('aria-label','Open navigation');menu.textContent='☰';
+    }));
+    document.addEventListener('keydown',e=>{
+      if(e.key==='Escape'){nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='☰';}
+    });
+  }
+
+  const clocks=document.querySelectorAll('[data-nepal-time]');
+  const tick=()=>clocks.forEach(x=>x.textContent=new Intl.DateTimeFormat('ne-NP',{
+    timeZone:'Asia/Kathmandu',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true
+  }).format(new Date()));
+  if(clocks.length){tick();setInterval(tick,1000);}
+});
