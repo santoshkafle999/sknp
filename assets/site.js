@@ -10,7 +10,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   const links=[
     ['Home','index.html'],['About','about.html'],['Articles','articles.html'],
     ['Tourism','tourism.html'],['Homestays','homestay.html'],['Support','donate.html'],
-    ['Ward Profile','ward-profile.html'],['Gallery','gallery.html'],['AI Assistant','assistant.html'],
+    ['Ward Profile','ward-profile.html'],['Gallery','gallery.html'],['Member Entry','member-entry/'],['AI Assistant','assistant.html'],
     ['Contact','contact.html']
   ];
   document.querySelectorAll('footer').forEach(footer=>{
@@ -36,21 +36,28 @@ document.addEventListener('DOMContentLoaded',()=>{
 
   const menu=document.querySelector('.menu'),nav=document.querySelector('.navlinks');
   if(menu&&nav){
+    nav.id=nav.id||'primary-navigation';
+    menu.setAttribute('aria-controls',nav.id);
     menu.setAttribute('aria-expanded','false');
     menu.setAttribute('aria-label','Open navigation');
-    menu.addEventListener('click',()=>{
-      const open=nav.classList.toggle('open');
-      menu.setAttribute('aria-expanded',String(open));
-      menu.setAttribute('aria-label',open?'Close navigation':'Open navigation');
-      menu.textContent=open?'✕':'☰';
-    });
-    nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
-      nav.classList.remove('open');menu.setAttribute('aria-expanded','false');
-      menu.setAttribute('aria-label','Open navigation');menu.textContent='☰';
-    }));
-    document.addEventListener('keydown',e=>{
-      if(e.key==='Escape'){nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='☰';}
-    });
+    const backdrop=document.createElement('button');
+    backdrop.type='button';backdrop.className='nav-backdrop';backdrop.setAttribute('aria-label','Close navigation');
+    document.body.appendChild(backdrop);
+    const closeMenu=()=>{
+      nav.classList.remove('open');backdrop.classList.remove('visible');
+      menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Open navigation');menu.textContent='☰';
+      document.body.classList.remove('menu-open');
+    };
+    const openMenu=()=>{
+      nav.classList.add('open');backdrop.classList.add('visible');
+      menu.setAttribute('aria-expanded','true');menu.setAttribute('aria-label','Close navigation');menu.textContent='✕';
+      document.body.classList.add('menu-open');
+    };
+    menu.addEventListener('click',()=>nav.classList.contains('open')?closeMenu():openMenu());
+    backdrop.addEventListener('click',closeMenu);
+    nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){closeMenu();menu.focus();}});
+    window.addEventListener('resize',()=>{if(window.innerWidth>850)closeMenu();});
   }
 
   const clocks=document.querySelectorAll('[data-nepal-time]');
