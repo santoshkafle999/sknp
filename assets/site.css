@@ -57,3 +57,11 @@
 .social-links a.social-icon.tiktok{background:#111;border-color:#555}
 .social-links a.social-icon.instagram{background:linear-gradient(135deg,#7544c8,#e83e74,#f6a43a);border-color:#e83e74}
 .social-links a.social-icon:hover{transform:translateY(-3px)}
+
+
+/* Accessible mobile drawer backdrop and scroll locking */
+.nav-backdrop{display:block;position:fixed;inset:0;z-index:999;background:#071b15a8;border:0;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s ease,visibility .25s ease}
+.nav-backdrop.visible{opacity:1;visibility:visible;pointer-events:auto}
+body.menu-open{overflow:hidden}
+@media(min-width:851px){.nav-backdrop{display:none!important}}
+@media(prefers-reduced-motion:reduce){.nav-backdrop{transition:none}}
