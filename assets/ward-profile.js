@@ -14,10 +14,10 @@ categoriesEl.querySelectorAll("button").forEach(b=>b.addEventListener("click",()
 }
 function renderRecords(){
 const toolbar=document.getElementById("ward-toolbar");
-const term=(searchEl.value||"").trim().toLowerCase();
-if(!activeCategory){recordsEl.innerHTML="";toolbar.classList.remove("open");return;}
+const term=(searchEl?.value||"").trim().toLowerCase();
+if(!activeCategory){recordsEl.innerHTML="";toolbar?.classList.remove("open");return;}
 const shown=records.filter(r=>r.category_slug===activeCategory&&(!term||[r.title,r.description,r.address,r.tole_name,r.category_name].join(" ").toLowerCase().includes(term)));
-toolbar.classList.add("open");
+toolbar?.classList.add("open");
 recordsEl.innerHTML=shown.length?shown.map(r=>'<article class="ward-record"><div class="ward-record-top"><span>'+esc(r.category_name)+'</span>'+(r.tole_name?'<span>'+esc(r.tole_name)+'</span>':'')+'</div><h3>'+esc(r.title)+'</h3>'+(r.description?'<p>'+esc(r.description)+'</p>':'')+(r.address?'<p class="ward-meta">📍 '+esc(r.address)+'</p>':'')+(r.reference_year?'<small>Reference: '+esc(r.reference_year)+'</small>':'')+(r.source?'<small>Source: '+esc(r.source)+'</small>':'')+'</article>').join(""):'<div class="ward-empty"><strong>अहिलेसम्म प्रमाणित विवरण प्रकाशित गरिएको छैन।</strong><p>नयाँ विवरण Admin Dashboard बाट थपिएपछि यहाँ स्वतः देखिनेछ।</p></div>';
 }
 async function init(){
@@ -30,5 +30,5 @@ renderCategories(summary);renderRecords();
 statusEl.textContent="Live data connected · Counts include verified records only.";
 }catch(e){statusEl.textContent="Ward database is being connected. Please check again shortly.";categoriesEl.innerHTML="";recordsEl.innerHTML='<div class="ward-empty">वडा प्रोफाइलको तथ्याङ्क जडान प्रक्रियामा छ।</div>';}
 }
-searchEl.addEventListener("input",renderRecords);init();
+if(searchEl)searchEl.addEventListener("input",renderRecords);init();
 })();
