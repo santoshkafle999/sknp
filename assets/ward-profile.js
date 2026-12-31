@@ -22,7 +22,7 @@ try{
 const [s,c,t,r]=await Promise.all([fetch(API+"/summary"),fetch(API+"/categories"),fetch(API+"/toles"),fetch(API+"/records")]);
 if(!s.ok||!c.ok||!t.ok||!r.ok)throw new Error("API unavailable");
 const summary=await s.json();categories=(await c.json()).categories;records=(await r.json()).records;
-totalEl.textContent=summary.totalRecords;toleEl.textContent=summary.toleCount;
+totalEl.textContent=summary.totalRecords;toleEl.textContent="17";
 renderCategories(summary);renderRecords();
 statusEl.textContent="Live data connected · Counts include verified records only.";
 }catch(e){statusEl.textContent="Ward database is being connected. Please check again shortly.";categoriesEl.innerHTML="";recordsEl.innerHTML='<div class="ward-empty">वडा प्रोफाइलको तथ्याङ्क जडान प्रक्रियामा छ।</div>';}
