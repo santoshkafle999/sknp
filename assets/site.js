@@ -10,7 +10,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   const links=[
     ['Home','index.html'],['About','about.html'],['Articles','articles.html'],
     ['Tourism','tourism.html'],['Homestays','homestay.html'],['Support','donate.html'],
-    ['Ward Profile','ward-profile.html'],['Admin Login','ward-fields.html'],['Gallery','gallery.html'],['Member Entry','member-entry/'],['AI Assistant','assistant.html'],
+    ['Ward Profile','ward-profile.html'],['Admin Login','ward-fields.html'],['Gallery','gallery.html'],['Member Entry','https://www.santoshkafle.com.np/member-entry.html'],['AI Assistant','assistant.html'],
     ['Contact','contact.html']
   ];
   document.querySelectorAll('footer').forEach(footer=>{
