@@ -53,7 +53,19 @@ document.addEventListener('DOMContentLoaded',()=>{
       menu.setAttribute('aria-expanded','true');menu.setAttribute('aria-label','Close navigation');menu.textContent='✕';
       document.body.classList.add('menu-open');
     };
-    menu.addEventListener('click',()=>nav.classList.contains('open')?closeMenu():openMenu());
+    const toggleMenu=()=>nav.classList.contains('open')?closeMenu():openMenu();
+    let lastPointerToggle=0;
+    menu.addEventListener('pointerup',e=>{
+      if(e.pointerType==='touch'||e.pointerType==='pen'||e.pointerType==='mouse'){
+        e.preventDefault();
+        lastPointerToggle=Date.now();
+        toggleMenu();
+      }
+    });
+    menu.addEventListener('click',e=>{
+      if(Date.now()-lastPointerToggle<700){e.preventDefault();return;}
+      toggleMenu();
+    });
     backdrop.addEventListener('click',closeMenu);
     nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));
     document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){closeMenu();menu.focus();}});
